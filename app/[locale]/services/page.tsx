@@ -13,6 +13,7 @@ import { site } from "@/lib/data/site";
 import { getDictionary } from "@/lib/i18n";
 import { localePath, type Locale } from "@/lib/i18n/config";
 import { Reveal } from "@/components/motion/Reveal";
+import { TextReveal } from "@/components/motion/TextReveal";
 import { cn } from "@/lib/utils";
 
 /** Stand-in photography per service, in dictionary order, until the new shoot. */
@@ -84,9 +85,9 @@ export default async function ServicesPage(props: PageProps<"/[locale]/services"
             {s.intro.heading}
           </h2>
           {s.intro.paragraphs.map((paragraph) => (
-            <p key={paragraph.slice(0, 24)} className="mx-auto mt-5 max-w-[100ch] text-ink-inverse-muted lg:text-lg">
+            <TextReveal as="p" variant="scrub" key={paragraph.slice(0, 24)} className="mx-auto mt-5 max-w-[100ch] text-ink-inverse-muted lg:text-lg">
               {paragraph}
-            </p>
+            </TextReveal>
           ))}
         </Shell>
       </section>

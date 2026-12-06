@@ -9,6 +9,7 @@ import { BreadcrumbJsonLd } from "@/components/seo/JsonLd";
 import { site } from "@/lib/data/site";
 import { getDictionary } from "@/lib/i18n";
 import { Reveal } from "@/components/motion/Reveal";
+import { TextReveal } from "@/components/motion/TextReveal";
 import { localePath, type Locale } from "@/lib/i18n/config";
 
 export async function generateMetadata(props: PageProps<"/[locale]/business-excellence">): Promise<Metadata> {
@@ -66,9 +67,9 @@ export default async function BusinessExcellencePage(props: PageProps<"/[locale]
             className="mx-auto"
           />
           {e.commitment.paragraphs.map((paragraph) => (
-            <p key={paragraph.slice(0, 24)} className="mx-auto mt-5 max-w-[100ch] text-ink-inverse-muted lg:text-lg">
+            <TextReveal as="p" variant="scrub" key={paragraph.slice(0, 24)} className="mx-auto mt-5 max-w-[100ch] text-ink-inverse-muted lg:text-lg">
               {paragraph}
-            </p>
+            </TextReveal>
           ))}
         </Shell>
       </section>

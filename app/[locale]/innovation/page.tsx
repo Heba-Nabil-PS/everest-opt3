@@ -10,6 +10,7 @@ import { site } from "@/lib/data/site";
 import { getDictionary } from "@/lib/i18n";
 import { ClimateMap } from "@/components/art/ClimateMap";
 import { Reveal } from "@/components/motion/Reveal";
+import { TextReveal } from "@/components/motion/TextReveal";
 import { localePath, type Locale } from "@/lib/i18n/config";
 
 /** One glyph per engineering capability, in dictionary order. */
@@ -79,7 +80,7 @@ export default async function InnovationPage(props: PageProps<"/[locale]/innovat
             </div>
             <div>
               <SectionHeading id="inhouse-heading" eyebrow={r.inHouse.eyebrow} title={r.inHouse.heading} inverse />
-              <p className="mt-5 text-ink-inverse-muted">{r.inHouse.body}</p>
+              <TextReveal as="p" variant="scrub" className="mt-5 text-ink-inverse-muted">{r.inHouse.body}</TextReveal>
             </div>
           </div>
           <FigureRow items={r.inHouse.stats} className="mt-10" />

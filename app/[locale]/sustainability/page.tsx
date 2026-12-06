@@ -9,6 +9,7 @@ import { BreadcrumbJsonLd } from "@/components/seo/JsonLd";
 import { site } from "@/lib/data/site";
 import { getDictionary } from "@/lib/i18n";
 import { Reveal } from "@/components/motion/Reveal";
+import { TextReveal } from "@/components/motion/TextReveal";
 import { localePath, type Locale } from "@/lib/i18n/config";
 
 /** Client-supplied illustration per focus area, by id. "products" (D) has
@@ -75,7 +76,7 @@ export default async function SustainabilityPage(props: PageProps<"/[locale]/sus
            
             className="mx-auto"
           />
-          <p className="mx-auto mt-5 max-w-[100ch] text-ink-inverse-muted lg:text-lg">{s.approach.body}</p>
+          <TextReveal as="p" variant="scrub" className="mx-auto mt-5 max-w-[100ch] text-ink-inverse-muted lg:text-lg">{s.approach.body}</TextReveal>
         </Shell>
       </section>
 

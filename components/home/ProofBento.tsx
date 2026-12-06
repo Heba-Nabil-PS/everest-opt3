@@ -2,6 +2,7 @@ import { Icon, type IconName } from "@/components/ui/Icon";
 import { Eyebrow, Shell } from "@/components/ui/Section";
 import { StatFigure } from "@/components/ui/StatFigure";
 import type { Locale } from "@/lib/i18n/config";
+import { TextReveal } from "@/components/motion/TextReveal";
 import type { Dictionary } from "@/lib/i18n";
 
 /** One glyph per headline figure, in dictionary order (years, countries,
@@ -26,9 +27,9 @@ export function ProofBento({ locale, dictionary: d }: { locale: Locale; dictiona
               {d.home.trust.heading}
             </h2>
           </div>
-          <p className="max-w-[60ch] font-display text-lg leading-normal text-white sm:text-xl">
+          <TextReveal as="p" variant="scrub" className="max-w-[60ch] font-display text-lg leading-normal text-white sm:text-xl">
             {d.home.discover.body}
-          </p>
+          </TextReveal>
         </div>
 
         <ul
