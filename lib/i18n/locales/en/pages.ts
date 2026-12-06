@@ -55,12 +55,6 @@ export const pages = {
         ],
       },
     },
-    /* The anniversary film band (between the story and mission & vision). */
-    film: {
-      eyebrow: "Our journey",
-      heading: "Beyond 45 years of excellence",
-      body: "From one plant in Sharjah in 1981 to factories across the Middle East, Africa and Asia: watch the people, milestones and partnerships behind the Everest name.",
-    },
     leadership: {
       eyebrow: "Leadership",
       heading: "Meet the Everest strategic leadership",

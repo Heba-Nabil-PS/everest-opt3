@@ -3,7 +3,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { Icon } from "@/components/ui/Icon";
-import { Eyebrow } from "@/components/ui/Section";
 import { cn } from "@/lib/utils";
 
 /** The anniversary film, as the page hands it over (one locale resolved). */
@@ -105,21 +104,21 @@ function useFilm() {
 }
 
 /**
- * About page: the 45-year story as a wide cover with a play button. The
+ * About > Our story: the 45-year film in place of the story photo, as a
+ * cover with a play button. Until the client sends a poster, `fallbackPoster`
+ * (the factory photo that sat here) keeps the section looking the same. The
  * duration is read from the file, so swapping the film updates it.
  */
-export function StoryFilmBand({
+export function FilmCover({
   film,
-  eyebrow,
-  heading,
-  body,
   labels,
+  fallbackPoster,
+  className,
 }: {
   film: Film;
-  eyebrow: string;
-  heading: string;
-  body: string;
   labels: FilmLabels;
+  fallbackPoster?: string;
+  className?: string;
 }) {
   const { open, show, hide } = useFilm();
   const [duration, setDuration] = useState<string | null>(null);
@@ -135,35 +134,27 @@ export function StoryFilmBand({
 
   return (
     <>
-      <div className="grid gap-8 lg:grid-cols-[1fr_1.7fr] lg:items-center lg:gap-14">
-        <div>
-          <Eyebrow inverse>
-            {eyebrow} · <span className="ltr-inline tabular">{film.years}</span>
-          </Eyebrow>
-          <h2 id="film-heading" className="mt-4 max-w-[18ch] text-3xl text-white md:text-4xl">
-            {heading}
-          </h2>
-          <p className="mt-4 max-w-[48ch] text-ink-inverse-muted">{body}</p>
-        </div>
-
         <button
           type="button"
           onClick={show}
           aria-label={labels.play.replace("{title}", film.title)}
-          className="group relative block aspect-video w-full overflow-hidden rounded-3xl border border-white/15 bg-[radial-gradient(120%_120%_at_50%_0%,#3a3990,#1b1a4a_60%,#100f2c)] text-start"
+          className={cn(
+            "group relative block w-full overflow-hidden rounded-3xl border border-white/15 bg-[radial-gradient(120%_120%_at_50%_0%,#3a3990,#1b1a4a_60%,#100f2c)] text-start",
+            className,
+          )}
         >
-          {/* Silent probe: gives the duration and, without a poster, the first frame. */}
+          {/* Silent probe: gives the duration and the cover frame. */}
           <video
             ref={probe}
             src={film.src}
-            poster={film.poster}
+            poster={film.poster ?? fallbackPoster}
             preload="metadata"
             muted
             playsInline
             tabIndex={-1}
             aria-hidden="true"
             onLoadedMetadata={(event) => setDuration(formatDuration(event.currentTarget.duration))}
-            className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-60 transition-[transform,opacity] duration-700 group-hover:scale-[1.03] group-hover:opacity-75"
+            className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-80 transition-[transform,opacity] duration-700 group-hover:scale-[1.03] group-hover:opacity-95"
           />
           <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-navy-950/85 via-navy-950/20 to-transparent" />
           <span className="absolute start-5 top-5 text-2xs font-semibold uppercase tracking-[0.16em] text-white/85 sm:start-7 sm:top-6">
@@ -175,13 +166,15 @@ export function StoryFilmBand({
             </span>
           </span>
           <span className="absolute inset-x-5 bottom-5 flex items-end justify-between gap-4 sm:inset-x-7 sm:bottom-6">
-            <span className="font-display text-lg text-white sm:text-2xl">{film.cover}</span>
+            <span>
+              <span className="ltr-inline tabular block text-2xs tracking-[0.3em] text-glacier-300">{film.years}</span>
+              <span className="mt-1 block font-display text-lg text-white sm:text-xl">{film.cover}</span>
+            </span>
             <span className="shrink-0 rounded-full bg-white/15 px-3 py-1 text-xs text-white backdrop-blur">
               {labels.duration} <span className="ltr-inline tabular">{duration ?? "00:00"}</span>
             </span>
           </span>
         </button>
-      </div>
       {open ? <FilmLightbox film={film} closeLabel={labels.close} onClose={hide} /> : null}
     </>
   );

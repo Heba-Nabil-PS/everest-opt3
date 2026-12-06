@@ -6,7 +6,7 @@ import { FigureRow } from "@/components/ui/FigureRow";
 import { ButtonLink } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
 import { BreadcrumbJsonLd } from "@/components/seo/JsonLd";
-import { StoryFilmBand } from "@/components/sections/StoryFilm";
+import { FilmCover } from "@/components/sections/StoryFilm";
 import { directors } from "@/lib/data/company";
 import { filmFor } from "@/lib/data/news";
 import { site } from "@/lib/data/site";
@@ -77,30 +77,21 @@ export default async function AboutPage(props: PageProps<"/[locale]/about">) {
                 ))}
               </div>
             </div>
-            <div className="relative aspect-4/3 overflow-hidden rounded-3xl">
-              <Image src="/images/hero-factory.jpg" alt={a.overview.imageAlt} fill sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover" />
-            </div>
+            {/* The anniversary film in place of the story photo; plays in a lightbox on click. */}
+            <FilmCover
+              film={filmFor(typedLocale)}
+              fallbackPoster="/images/hero-factory.jpg"
+              className="aspect-4/3"
+              labels={{
+                play: d.home.news.play,
+                close: d.a11y.closeDialog,
+                duration: d.home.news.duration,
+                brand: d.home.news.brand,
+              }}
+            />
           </div>
 
           <FigureRow items={a.overview.stats} className="mt-10" />
-        </Shell>
-      </section>
-
-      {/* The anniversary film: plays in a lightbox, only on click */}
-      <section aria-labelledby="film-heading" className="py-12 lg:py-16">
-        <Shell>
-          <StoryFilmBand
-            film={filmFor(typedLocale)}
-            eyebrow={a.film.eyebrow}
-            heading={a.film.heading}
-            body={a.film.body}
-            labels={{
-              play: d.home.news.play,
-              close: d.a11y.closeDialog,
-              duration: d.home.news.duration,
-              brand: d.home.news.brand,
-            }}
-          />
         </Shell>
       </section>
 
