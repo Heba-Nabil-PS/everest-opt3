@@ -28,6 +28,7 @@ export function PageHero({
   aside,
   image,
   ground = "deep",
+  wide = false,
   children,
 }: {
   eyebrow: string;
@@ -38,6 +39,8 @@ export function PageHero({
   aside?: React.ReactNode;
   image?: string;
   ground?: "deep" | "frost";
+  /** A longer measure for the subline, for long intros. */
+  wide?: boolean;
   children?: React.ReactNode;
 }) {
   const inverse = ground === "deep" || Boolean(image);
@@ -97,7 +100,8 @@ export function PageHero({
                 {subline ? (
                   <p
                     className={cn(
-                      "mt-4 max-w-[58ch] text-base lg:text-lg",
+                      "mt-4 text-base lg:text-lg",
+                      wide ? "max-w-[80ch]" : "max-w-[58ch]",
                       inverse ? "text-white/80" : "text-ink-muted",
                     )}
                   >

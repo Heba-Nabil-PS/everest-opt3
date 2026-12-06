@@ -90,7 +90,9 @@ export function InquiryForm({
   }
 
   return (
-    <form action={formAction} noValidate className={cn("flex flex-col gap-6", className)}>
+    /* form-dark gives every form on the site the same fields: opaque navy,
+       a clear rim, a cyan focus ring and a red rim on errors. */
+    <form action={formAction} noValidate className={cn("form-dark flex flex-col gap-6", className)}>
       <input type="hidden" name="kind" value={kind} />
       <input type="hidden" name="locale" value={locale} />
       {hidden
@@ -105,14 +107,13 @@ export function InquiryForm({
           ref={summaryRef}
           tabIndex={-1}
           role="alert"
-          className="flex items-start gap-3 rounded-lg border border-danger/40 bg-[#fdf6f6] p-4 outline-none"
+          className="flex items-start gap-3 rounded-lg border border-danger/50 bg-[rgb(220_38_38/0.1)] p-4 outline-none"
         >
           <Icon name="alert" size={20} className="mt-0.5 shrink-0 text-danger" />
           <div>
             <p className="font-medium text-danger">{d.forms.errorTitle}</p>
-            {/* The summary sits on a fixed pale ground in both themes, so its
-                body takes a fixed dark red rather than the theme's ink. */}
-            {state.message ? <p className="mt-1 text-sm text-[#7f1d1d]">{state.message}</p> : null}
+            {/* A soft red tint on the dark ground, so the body takes a light red. */}
+            {state.message ? <p className="mt-1 text-sm text-[#fecaca]">{state.message}</p> : null}
           </div>
         </div>
       ) : null}

@@ -73,10 +73,19 @@ export interface Product {
   featured: boolean;
   /** B2C marketplace links appear only on models sold as single units. */
   retail?: { amazon?: string; noon?: string };
+  /**
+   * Door-frame style (Standard, F2020, Frameless, Frameless LED). Optional
+   * until the client spec list is supplied: the card row and the Frame Style
+   * filter appear only for models that carry it.
+   */
+  frameStyle?: FrameStyle;
   /** Product photographs; the first is the lead image on cards and the gallery. */
   images: string[];
   art: ProductArt;
 }
+
+/** Door-frame style of a model, shown to buyers as its "Range". */
+export type FrameStyle = "standard" | "f2020" | "frameless" | "frameless-led";
 
 export type CategorySlug = "chillers" | "freezers";
 

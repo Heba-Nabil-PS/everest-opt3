@@ -7,7 +7,7 @@ export const chrome = {
   meta: {
     siteName: "Everest Industrial",
     legalName: "Everest Industrial Group",
-    tagline: "Cooling the world's leading brands since 1981.",
+    tagline: "Committed to Excellence",
     defaultDescription:
       "Everest Industrial manufactures commercial refrigeration for the world's leading beverage and FMCG brands. 45+ years, 4M+ coolers delivered, 86 countries.",
   },
@@ -82,6 +82,8 @@ export const chrome = {
     industries: "Industries",
     innovation: "R&D & Innovation",
     sustainability: "Sustainability",
+    businessExcellence: "Business Excellence",
+    excellenceSustainability: "Business Excellence & Sustainability",
     services: "Everest CoolCare (After-Sales)",
     resources: "Resources",
     news: "News",
@@ -92,6 +94,12 @@ export const chrome = {
     distributors: "Become a Distributor",
     customize: "Customize Your Fridge",
     quote: "Request a Quote",
+  },
+
+  /* One-line descriptions under dropdown destinations. */
+  navHints: {
+    businessExcellence: "Certifications, product approvals and regulatory compliance",
+    sustainability: "Our ESG focus areas and the way forward",
   },
 
   megaMenu: {
@@ -219,16 +227,19 @@ export const chrome = {
       capacity: "Capacity required",
       branding: "Branding requirement",
       timeline: "Required delivery window",
-      message: "Tell us what you need to cool",
+      message: "Message",
+      inquiry: "Inquiry",
       messagePlaceholder:
         "Outlets, formats, target temperature, branding, delivery window — the more detail, the sharper our quote.",
       serialNumber: "Unit serial number",
       purchaseDate: "Purchase date",
-      issue: "What is happening with the unit?",
+      issue: "What do you need help with?",
       cv: "Attach your CV",
       cvHint: "PDF or Word document, up to 5 MB.",
       portfolio: "Brands and markets you currently distribute",
       annualVolume: "Estimated annual volume",
+      options: "Options you are interested in",
+      project: "Tell us about your project",
       consent: "Everest may contact me about this request.",
       newsletterConsent: "Send me Everest product and sustainability updates.",
     },
@@ -326,6 +337,7 @@ export const chrome = {
     links: {
       about: "About Us",
       innovation: "R&D & Innovation",
+      businessExcellence: "Business Excellence",
       sustainability: "Sustainability (ESG)",
       presence: "Global Presence",
       news: "News & Updates",

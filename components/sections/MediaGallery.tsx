@@ -161,7 +161,7 @@ export function MediaGallery({
               autoFocus
               onClick={() => setOpenIndex(null)}
               aria-label={d.a11y.closeDialog}
-              className="grid h-11 w-11 place-items-center rounded-full bg-white/10 transition-colors hover:bg-white/20"
+              className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-white/20 text-white/80 transition-colors hover:border-glacier-400 hover:text-glacier-300"
             >
               <Icon name="close" size={24} />
             </button>

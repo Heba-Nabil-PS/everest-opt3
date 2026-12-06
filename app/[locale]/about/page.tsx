@@ -1,38 +1,18 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { PageHero } from "@/components/sections/PageHero";
-import { Eyebrow, Section, SectionHeading, Shell } from "@/components/ui/Section";
+import { Eyebrow, SectionHeading, Shell } from "@/components/ui/Section";
+import { FigureRow } from "@/components/ui/FigureRow";
 import { ButtonLink } from "@/components/ui/Button";
-import { QuoteButton } from "@/components/forms/QuoteButton";
-import { Icon, type IconName } from "@/components/ui/Icon";
-import { PhotoBackdrop } from "@/components/ui/PhotoBackdrop";
-import { Glow } from "@/components/ui/Aurora";
-import { Reveal } from "@/components/motion/Reveal";
-import { TextReveal } from "@/components/motion/TextReveal";
-import { MilestoneTimeline } from "@/components/sections/MilestoneTimeline";
+import { Icon } from "@/components/ui/Icon";
 import { BreadcrumbJsonLd } from "@/components/seo/JsonLd";
+import { StoryFilmBand } from "@/components/sections/StoryFilm";
 import { directors } from "@/lib/data/company";
+import { filmFor } from "@/lib/data/news";
 import { site } from "@/lib/data/site";
 import { getDictionary } from "@/lib/i18n";
 import { localePath, type Locale } from "@/lib/i18n/config";
-
-/* One glyph per milestone, in timeline order (1981 → 2026). */
-const milestoneIcons: IconName[] = [
-  "factory", "star", "shield", "temperature", "snow", "leaf", "bolt", "sparkle", "globe",
-];
-
-/* One photograph per milestone, in the same order. */
-const milestoneImages = [
-  "/images/about-factory.jpg",
-  "/images/gallery-retail.jpg",
-  "/images/gallery-assembly.jpg",
-  "/images/rnd-testing.jpg",
-  "/images/products-freezers.jpg",
-  "/images/gallery-welding.jpg",
-  "/images/gallery-robotics.jpg",
-  "/images/esg-nature.jpg",
-  "/images/news/news-india-srilanka.jpg",
-];
+import { cn } from "@/lib/utils";
 
 /** Initials for a leader whose approved portrait has not been supplied yet. */
 const initials = (name: string) =>
@@ -54,10 +34,17 @@ export async function generateMetadata(props: PageProps<"/[locale]/about">): Pro
   };
 }
 
+/**
+ * About Everest (client amends A1–A6): header, company overview with its
+ * figures, mission and vision, the values as an expanding list, strategic
+ * leadership without bios, and a closing band back to the products. The
+ * milestone timeline moved to Global Presence.
+ */
 export default async function AboutPage(props: PageProps<"/[locale]/about">) {
   const { locale } = await props.params;
   const typedLocale = locale as Locale;
   const d = getDictionary(locale);
+  const a = d.about;
   const path = (p: string) => localePath(typedLocale, p);
 
   return (
@@ -71,238 +58,176 @@ export default async function AboutPage(props: PageProps<"/[locale]/about">) {
 
       <PageHero
         image="/images/about-factory.jpg"
-        eyebrow={d.about.hero.eyebrow}
-        title={d.about.hero.headline}
-        subline={d.about.hero.subline}
+        eyebrow={a.hero.eyebrow}
+        title={a.hero.headline}
+        subline={a.hero.subline}
         crumbLabel={d.a11y.breadcrumb}
         crumbs={[{ label: d.common.home, href: path("/") }, { label: d.nav.about }]}
       />
 
-      {/* Overview and story */}
-      <Section aria-labelledby="story-heading">
-        <Shell className="grid gap-14 lg:grid-cols-2 lg:items-center">
-          <div>
-            <SectionHeading id="story-heading" eyebrow={d.about.overview.eyebrow} title={d.about.story.heading} />
-            {/* `scrub`: each paragraph lights up word by word with the scroll,
-                the same treatment the home bento gives its opening claim. Each
-                one drives its own trigger, so a plain wrapper here — a
-                staggered Reveal would fight them for opacity. */}
-            <div className="mt-6 flex flex-col gap-4 text-ink-muted">
-              {d.about.story.paragraphs.map((paragraph) => (
-                <TextReveal as="p" variant="scrub" key={paragraph.slice(0, 24)}>
-                  {paragraph}
-                </TextReveal>
-              ))}
+      {/* Company overview */}
+      <section aria-labelledby="story-heading" className="py-12 lg:py-16">
+        <Shell>
+          <div className="grid gap-10 lg:grid-cols-2 lg:items-center lg:gap-14">
+            <div>
+              <SectionHeading id="story-heading" eyebrow={a.overview.eyebrow} title={a.overview.heading} inverse animate={false} />
+              <div className="mt-6 flex flex-col gap-4 text-ink-inverse-muted">
+                {a.overview.paragraphs.map((paragraph) => (
+                  <p key={paragraph.slice(0, 24)}>{paragraph}</p>
+                ))}
+              </div>
+            </div>
+            <div className="relative aspect-4/3 overflow-hidden rounded-3xl">
+              <Image src="/images/hero-factory.jpg" alt={a.overview.imageAlt} fill sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover" />
             </div>
           </div>
 
-          {/* Two-photo collage */}
-          <Reveal animation="scale-in" className="relative pb-16 ps-10 sm:ps-16">
-            <div className="relative aspect-[4/3] overflow-hidden rounded-3xl shadow-xl">
-              <Image src="/images/hero-factory.jpg" alt={d.about.hero.imageAlt} fill sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover" />
-            </div>
-            <div className="absolute bottom-0 start-0 aspect-square w-2/5 overflow-hidden rounded-2xl shadow-lg ring-4 ring-surface">
-              <Image src="/images/gallery-assembly.jpg" alt="" fill sizes="20vw" className="object-cover" />
-            </div>
-          </Reveal>
+          <FigureRow items={a.overview.stats} className="mt-10" />
         </Shell>
+      </section>
 
+      {/* The anniversary film: plays in a lightbox, only on click */}
+      <section aria-labelledby="film-heading" className="py-12 lg:py-16">
         <Shell>
-          <Reveal as="dl" stagger className="mt-16 grid gap-4 sm:grid-cols-3">
-            {d.about.overview.stats.map((stat) => (
-              <div
-                key={stat.label}
-                className="group relative flex flex-col-reverse overflow-hidden rounded-2xl border border-hairline bg-surface p-6 transition-[transform,border-color,box-shadow] duration-500 ease-[var(--ease-smooth)] hover:-translate-y-1 hover:border-glacier-300 hover:shadow-lg"
-              >
-                {/* A light that runs along the top edge as the tile is picked out. */}
-                <span
-                  aria-hidden="true"
-                  className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-glacier-400 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100"
-                />
-                <dt className="mt-2 text-sm text-ink-muted">{stat.label}</dt>
-                <dd className="ltr-inline font-display text-4xl text-white">{stat.value}</dd>
-              </div>
-            ))}
-          </Reveal>
+          <StoryFilmBand
+            film={filmFor(typedLocale)}
+            eyebrow={a.film.eyebrow}
+            heading={a.film.heading}
+            body={a.film.body}
+            labels={{
+              play: d.home.news.play,
+              close: d.a11y.closeDialog,
+              duration: d.home.news.duration,
+              brand: d.home.news.brand,
+            }}
+          />
         </Shell>
-      </Section>
+      </section>
 
-      {/* History timeline */}
-      {/* overflow-clip, not -hidden: -hidden would make this a scroll
-          container and the timeline's sticky year would stop sticking. */}
-      <Section ground="frost" aria-labelledby="milestones-heading" className="overflow-clip">
-        <div aria-hidden="true" className="bg-grid absolute inset-0 -z-10" />
+      {/* Mission and vision */}
+      <section aria-labelledby="mvv-heading" className="py-12 lg:py-16">
         <Shell>
           <SectionHeading
-            id="milestones-heading"
-            eyebrow={d.about.timeline.eyebrow}
-            title={d.about.milestones.heading}
-            intro={d.about.milestones.intro}
+            id="mvv-heading"
+            eyebrow={a.mvv.eyebrow}
+            title={a.mvv.heading}
+            intro={a.mvv.brandMessage}
+            align="center"
+            inverse
+            animate={false}
+            className="mx-auto"
           />
-
-          <MilestoneTimeline items={d.about.milestones.items} icons={milestoneIcons} images={milestoneImages} />
-        </Shell>
-      </Section>
-
-      {/* Mission, vision, values */}
-      <Section aria-labelledby="mvv-heading">
-        <Shell>
-          <SectionHeading id="mvv-heading" title={d.about.mvv.heading} />
-
-          {/* Brand message */}
-          <figure className="relative mt-10 overflow-hidden rounded-3xl bg-deep px-8 py-10 text-white lg:px-14 lg:py-14">
-            <span aria-hidden="true" className="absolute -top-6 start-6 font-display text-[9rem] leading-none text-glacier-400/25">“</span>
-            <blockquote className="relative max-w-[34ch] font-display text-2xl leading-snug md:text-3xl lg:text-4xl">
-              {d.about.mvv.brandMessage}
-            </blockquote>
-            <figcaption className="relative mt-6 text-2xs font-semibold uppercase tracking-[0.18em] text-glacier-300">
-              Everest Industrial Group
-            </figcaption>
-          </figure>
-
-          {/* Mission and vision as a matched pair: the same photographic card,
-              but the statement is the whole card rather than a caption at the
-              foot of it. A big outlined glyph anchors each one so the two read
-              as a set rather than two stock images with text on them. */}
-          <Reveal as="div" stagger className="mt-12 grid gap-5 md:grid-cols-2">
+          <div className="mt-10 grid gap-5 md:grid-cols-2">
             {[
-              { block: d.about.mvv.mission, image: "/images/careers-team.jpg", icon: "gauge" as IconName },
-              { block: d.about.mvv.vision, image: "/images/presence-port.jpg", icon: "globe" as IconName },
-            ].map(({ block, image, icon }) => (
-              <article
-                key={block.label}
-                className="group relative isolate flex min-h-80 flex-col justify-end overflow-hidden rounded-3xl p-8 text-white lg:p-10"
-              >
-                <PhotoBackdrop
-                  src={image}
-                  tone="deep"
-                  className="[&_img]:transition-transform [&_img]:duration-700 group-hover:[&_img]:scale-105"
-                />
-                <Glow tone="indigo" className="-end-16 -top-16 h-60 w-60 opacity-70" />
-
-                <span
-                  aria-hidden="true"
-                  className="absolute end-7 top-7 text-white/10 transition-transform duration-700 ease-[var(--ease-smooth)] group-hover:scale-110"
-                >
-                  <Icon name={icon} size={32} className="h-28 w-28" />
+              { block: a.mvv.mission, icon: "gauge" as const },
+              { block: a.mvv.vision, icon: "globe" as const },
+            ].map(({ block, icon }, index) => (
+              /* As the mockup: Mission on navy, Vision on the deeper navy. */
+              <article key={block.label} className={cn("rounded-3xl p-8 lg:p-10", index === 0 ? "panel-dark" : "panel-deep")}>
+                <span className="grid h-11 w-11 place-items-center rounded-xl bg-glacier-100 text-glacier-700">
+                  <Icon name={icon} size={24} />
                 </span>
-
-                <span className="inline-flex w-fit items-center gap-2.5 rounded-full bg-white/10 px-3.5 py-1.5 text-2xs font-semibold uppercase tracking-[0.18em] text-glacier-300 ring-1 ring-white/20 backdrop-blur-sm">
-                  <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-glacier-400" />
-                  {block.label}
-                </span>
-                <p className="mt-5 max-w-[44ch] font-display text-2xl leading-snug lg:text-3xl">
-                  {block.body}
-                </p>
+                <p className="mt-6 text-2xs font-semibold uppercase tracking-[0.18em] text-glacier-600">{block.label}</p>
+                <p className="mt-3 max-w-[44ch] font-display text-xl leading-snug text-ink-strong md:text-2xl">{block.body}</p>
               </article>
             ))}
-          </Reveal>
-
-          {/* Eight values is a lot of cards. As a numbered grid of glass tiles
-              with the index carrying the rhythm, the block scans in one pass
-              instead of reading as eight separate claims. */}
-          <div className="mt-16 flex items-center gap-4">
-            <Eyebrow inverse>{d.about.mvv.values.label}</Eyebrow>
-            <span aria-hidden="true" className="h-px flex-1 bg-white/10" />
           </div>
+        </Shell>
+      </section>
 
-          <Reveal as="ul" stagger className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {d.about.mvv.values.items.map((value, index) => (
-              <li
-                key={value.title}
-                className="glass-panel glass-spot glass-hover group relative overflow-hidden rounded-2xl p-6"
-              >
-                <span
-                  aria-hidden="true"
-                  className="tabular absolute end-4 top-2 font-display text-6xl font-bold text-white/5 transition-colors duration-500 group-hover:text-glacier-400/20"
-                >
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-                <span
-                  aria-hidden="true"
-                  className="block h-0.5 w-10 rounded-full bg-gradient-to-r from-glacier-400 to-steel-light transition-[width] duration-500 ease-[var(--ease-smooth)] group-hover:w-16"
-                />
-                <h3 className="relative mt-5 text-lg">{value.title}</h3>
-                <p className="relative mt-2 text-sm text-ink-muted">{value.body}</p>
+      {/* Values: an expanding list, the first one open */}
+      <section aria-labelledby="values-heading" className="py-12 lg:py-16">
+        <Shell className="grid gap-10 lg:grid-cols-[1fr_1.6fr] lg:gap-14">
+          <SectionHeading
+            id="values-heading"
+            eyebrow={a.mvv.values.eyebrow}
+            title={a.mvv.values.heading}
+            intro={a.mvv.values.intro}
+            inverse
+            animate={false}
+          />
+          <ol className="divide-y divide-hairline border-y border-hairline">
+            {a.mvv.values.items.map((value, index) => (
+              <li key={value.title}>
+                <details className="group" open={index === 0}>
+                  <summary className="flex min-h-16 cursor-pointer list-none items-center gap-4 py-3 [&::-webkit-details-marker]:hidden">
+                    <span className="tabular w-6 text-sm font-semibold text-glacier-600">
+                      {String(index + 1).padStart(2, "0")}
+                    </span>
+                    <span className="flex-1 font-display text-xl text-ink-strong">{value.title}</span>
+                    <Icon name="chevronDown" size={20} className="text-glacier-600 transition-transform duration-200 group-open:rotate-180" />
+                  </summary>
+                  <p className="pb-5 ps-10 text-ink-muted">{value.body}</p>
+                </details>
               </li>
             ))}
-          </Reveal>
+          </ol>
         </Shell>
-      </Section>
+      </section>
 
-      {/* Leadership — meet the directors */}
-      <Section aria-labelledby="leadership-heading">
+      {/* Strategic leadership, without bios */}
+      <section aria-labelledby="leadership-heading" className="py-12 lg:py-16">
         <Shell>
           <SectionHeading
             id="leadership-heading"
-            eyebrow={d.about.directors.eyebrow}
-            title={d.about.directors.heading}
-            intro={d.about.directors.intro}
+            eyebrow={a.leadership.eyebrow}
+            title={a.leadership.heading}
+            intro={a.leadership.intro}
+            inverse
+            animate={false}
           />
-
-          <Reveal as="ul" stagger className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {directors.map((person, index) => (
-              <li key={person.id} className="group">
-                <div className="relative aspect-[4/5] overflow-hidden rounded-2xl bg-deep shadow-md ring-1 ring-hairline transition-[transform,box-shadow] duration-500 ease-[var(--ease-out-soft)] group-hover:-translate-y-1 group-hover:shadow-xl">
+          <ul className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {directors.map((person) => (
+              <li key={person.id} className="panel-dark overflow-hidden rounded-2xl">
+                <div className="relative aspect-4/5 bg-ice">
                   {person.photo ? (
-                    <>
-                      <Image
-                        src={person.photo}
-                        alt={`${person.name[typedLocale]} — ${person.role[typedLocale]}`}
-                        fill
-                        sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
-                        className="object-cover object-[center_20%] transition-transform duration-700 ease-[var(--ease-out-soft)] group-hover:scale-[1.04]"
-                      />
-                      <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-navy-950/50 to-transparent" />
-                    </>
+                    <Image
+                      src={person.photo}
+                      alt={`${person.name[typedLocale]}, ${person.role[typedLocale]}`}
+                      fill
+                      sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
+                      className="object-cover object-[center_20%]"
+                    />
                   ) : (
-                    <div
-                      role="img"
-                      aria-label={person.name[typedLocale]}
-                      className="absolute inset-0 grid place-items-center overflow-hidden"
-                    >
-                      <div aria-hidden="true" className="bg-grid absolute inset-0 opacity-20" />
-                      <div aria-hidden="true" className="absolute -end-16 -top-16 h-56 w-56 rounded-full bg-glacier-400/30 blur-3xl" />
-                      <span className="relative grid h-32 w-32 place-items-center rounded-full border-2 border-glacier-300/60 bg-white/5 font-display text-5xl font-bold text-white ring-8 ring-white/5">
+                    <div role="img" aria-label={person.name[typedLocale]} className="absolute inset-0 grid place-items-center">
+                      <span className="grid h-28 w-28 place-items-center rounded-full bg-navy-700 font-display text-4xl font-bold text-white">
                         {initials(person.name.en)}
                       </span>
                     </div>
                   )}
-                  {index === 0 ? (
-                    <span className="absolute start-3 top-3 rounded-full bg-glacier-400 px-3 py-1 text-2xs font-semibold uppercase tracking-[0.12em] text-navy-900">
-                      {d.about.directors.founderBadge}
-                    </span>
-                  ) : null}
                 </div>
-                <h3 className="mt-5 text-lg">{person.name[typedLocale]}</h3>
-                <p className="text-sm font-medium text-glacier-600">{person.role[typedLocale]}</p>
-                <p className="mt-2 text-sm text-ink-muted">{person.bio[typedLocale]}</p>
+                <div className="p-5">
+                  <h3 className="font-display text-lg font-bold">{person.name[typedLocale]}</h3>
+                  <p className="mt-1 text-sm font-medium text-glacier-600">{person.role[typedLocale]}</p>
+                </div>
               </li>
             ))}
-          </Reveal>
-
+          </ul>
         </Shell>
-      </Section>
+      </section>
 
-      {/* Closing CTA */}
-      <Section ground="deep" aria-labelledby="about-cta-heading">
-        <PhotoBackdrop src="/images/gallery-welding.jpg" />
-        <Shell className="flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-center">
-          <div>
-            <Eyebrow inverse>{d.about.hero.eyebrow}</Eyebrow>
-            <h2 id="about-cta-heading" className="mt-4 max-w-[22ch] text-3xl text-white md:text-4xl">
-              {d.about.cta.heading}
-            </h2>
-            <p className="mt-4 max-w-[58ch] text-white/75">{d.about.cta.body}</p>
-          </div>
-          <div className="flex shrink-0 flex-wrap gap-3">
-            <ButtonLink href={path("/innovation")} icon="arrowRight">
-              {d.about.cta.primary}
-            </ButtonLink>
-            <QuoteButton variant="inverse">{d.about.cta.secondary}</QuoteButton>
+      {/* Closing band */}
+      <section aria-labelledby="about-cta-heading" className="pb-16 pt-4 lg:pb-20">
+        <Shell>
+          <div className="flex flex-col gap-8 rounded-3xl border border-white/15 bg-[linear-gradient(135deg,#2b2a68,#131233)] p-8 lg:flex-row lg:items-center lg:justify-between lg:p-12">
+            <div>
+              <Eyebrow inverse>{a.cta.eyebrow}</Eyebrow>
+              <h2 id="about-cta-heading" className="mt-4 max-w-[22ch] text-3xl text-white md:text-4xl">
+                {a.cta.heading}
+              </h2>
+              <p className="mt-3 max-w-[58ch] text-white/75">{a.cta.body}</p>
+            </div>
+            <div className="flex shrink-0 flex-wrap gap-3">
+              <ButtonLink href={path("/products")} icon="arrowRight">
+                {a.cta.primary}
+              </ButtonLink>
+              <ButtonLink href={path("/customize")} variant="inverse">
+                {a.cta.secondary}
+              </ButtonLink>
+            </div>
           </div>
         </Shell>
-      </Section>
+      </section>
     </>
   );
 }

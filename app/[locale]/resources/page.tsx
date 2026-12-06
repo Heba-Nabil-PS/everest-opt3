@@ -4,11 +4,10 @@ import { Section, SectionHeading, Shell } from "@/components/ui/Section";
 import { ButtonLink } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
 import { Tabs } from "@/components/ui/Tabs";
-import { Accordion } from "@/components/ui/Accordion";
 import { CatalogueForm } from "@/components/forms/CatalogueForm";
 import { MediaGallery } from "@/components/sections/MediaGallery";
 import { PhotoBackdrop } from "@/components/ui/PhotoBackdrop";
-import { BreadcrumbJsonLd, FaqJsonLd } from "@/components/seo/JsonLd";
+import { BreadcrumbJsonLd } from "@/components/seo/JsonLd";
 import { allBrochures, allManuals, allSpecSheets, type DocumentRef } from "@/lib/data/documents";
 import { certifications, site } from "@/lib/data/site";
 import { gallery } from "@/lib/data/company";
@@ -70,7 +69,6 @@ export default async function ResourcesPage(props: PageProps<"/[locale]/resource
           { name: d.nav.resources, url: `${site.url}${path("/resources")}` },
         ]}
       />
-      <FaqJsonLd items={d.resources.faqs.items.map((item) => ({ q: item.q, a: item.a }))} />
 
       <PageHero
         image="/images/resources-docs.jpg"
@@ -148,26 +146,6 @@ export default async function ResourcesPage(props: PageProps<"/[locale]/resource
                       </li>
                     ))}
                   </ul>
-                ),
-              },
-              {
-                id: "faqs",
-                label: d.resources.tabs.faqs,
-                content: (
-                  <div id="faqs" className="scroll-mt-32">
-                    <SectionHeading
-                      as="h3"
-                      title={d.resources.faqs.heading}
-                      intro={d.resources.faqs.intro}
-                    />
-                    <Accordion
-                      className="mt-8"
-                      items={d.resources.faqs.items.map((item) => ({
-                        question: item.q,
-                        answer: item.a,
-                      }))}
-                    />
-                  </div>
                 ),
               },
               {

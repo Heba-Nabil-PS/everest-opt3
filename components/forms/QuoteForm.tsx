@@ -1,15 +1,15 @@
 "use client";
 
 import { InquiryForm } from "./InquiryForm";
-import { CheckboxField, SelectField, TextArea, TextField } from "./Field";
+import { CheckboxField, TextArea, TextField } from "./Field";
 import type { Dictionary } from "@/lib/i18n";
 import type { Locale } from "@/lib/i18n/config";
 
 interface QuoteFormProps {
   locale: Locale;
   dictionary: Dictionary;
-  /** Model options for the product select. */
-  products: { value: string; label: string }[];
+  /** No longer shown (client amend CF5: the quote form has no product field). Kept so callers need not change. */
+  products?: { value: string; label: string }[];
   /** Pre-selected model — set on product pages so nothing is retyped. */
   defaultProduct?: string;
   /** Model name and code travel with the inquiry even when the select is hidden. */
@@ -27,7 +27,6 @@ interface QuoteFormProps {
 export function QuoteForm({
   locale,
   dictionary: d,
-  products,
   defaultProduct,
   hidden,
   compact,
@@ -101,21 +100,12 @@ export function QuoteForm({
             />
           </div>
 
-          {!compact ? (
-            <SelectField
-              name="product"
-              label={d.forms.fields.product}
-              placeholder={d.forms.fields.productPlaceholder}
-              options={products}
-              defaultValue={defaultProduct}
-              optionalSuffix={d.forms.optionalSuffix}
-              error={state.errors.product}
-            />
-          ) : null}
+          {/* A model chosen on a product page still travels with the request. */}
+          {defaultProduct && !hidden?.product ? <input type="hidden" name="product" value={defaultProduct} /> : null}
 
           <TextArea
             name="message"
-            label={d.forms.fields.message}
+            label={d.forms.fields.inquiry}
             placeholder={d.forms.fields.messagePlaceholder}
             required
             rows={compact || dense ? 3 : 5}

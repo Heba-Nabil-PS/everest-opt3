@@ -4,13 +4,10 @@ import { SectionHeading, Shell } from "@/components/ui/Section";
 import { ProofBento } from "@/components/home/ProofBento";
 import { RangeShowcase } from "@/components/home/RangeShowcase";
 import { RangeExplorer, type RangeCategory } from "@/components/home/RangeExplorer";
-import { PillarsStack } from "@/components/home/PillarsStack";
-import { EnergySection } from "@/components/home/EnergySection";
-import { ServicesGlass } from "@/components/home/ServicesGlass";
-import { PresenceGlass } from "@/components/home/PresenceGlass";
+import { WhyEverest } from "@/components/home/WhyEverest";
 import { NewsGlass } from "@/components/home/NewsGlass";
 import { OrganizationJsonLd } from "@/components/seo/JsonLd";
-import { categories, productsByCategory, subcategoryOf } from "@/lib/data/products";
+import { BRANDED_LEAD, categories, productsByCategory, subcategoryOf } from "@/lib/data/products";
 import { getDictionary } from "@/lib/i18n";
 import { localePath, type Locale } from "@/lib/i18n/config";
 
@@ -32,11 +29,11 @@ export async function generateMetadata(props: PageProps<"/[locale]">): Promise<M
  *   ProofBento              bento of figures around the brand statement
  *   RangeShowcase           the two ranges as tall photographic panels
  *   RangeExplorer           range switch + draggable model cards
- *   PillarsStack            four reasons dealt as a sticky card deck
- *   EnergySection           EMMD as a data poster
- *   ServicesGlass           expanding service panels
- *   PresenceGlass           map console with floating market cards
- *   NewsGlass               editorial news spread
+ *   WhyEverest              five reasons, side by side on light cards
+ *   NewsGlass               the three latest stories
+ *
+ * (Client amends, Nov 2026: the EMMD, after-sales and global-presence
+ * chapters were removed; Why Everest covers them and links onward.)
  */
 export default async function HomePage(props: PageProps<"/[locale]">) {
   const { locale } = await props.params;
@@ -64,7 +61,9 @@ export default async function HomePage(props: PageProps<"/[locale]">) {
         format: subcategoryOf(product)?.name[typedLocale] ?? "",
         capacity: `${product.specs.capacity} ${d.units.litres}`,
         temperature: `${product.specs.temperatureRange.min}…${product.specs.temperatureRange.max} ${d.units.celsius}`,
-        image: product.images[0],
+        /* The range strip shows background-free cut-outs of the white shots, so
+           it skips the branded lead image (which has no cut-out). */
+        image: product.images.find((src) => src !== BRANDED_LEAD),
         href: path(`/products/${product.categorySlug}/${product.slug}`),
         featured: product.featured,
       })),
@@ -101,10 +100,7 @@ export default async function HomePage(props: PageProps<"/[locale]">) {
         </Shell>
       </section>
 
-      <PillarsStack locale={typedLocale} dictionary={d} />
-      <EnergySection locale={typedLocale} dictionary={d} />
-      <ServicesGlass locale={typedLocale} dictionary={d} />
-      <PresenceGlass locale={typedLocale} dictionary={d} />
+      <WhyEverest locale={typedLocale} dictionary={d} />
       <NewsGlass locale={typedLocale} dictionary={d} />
     </>
   );

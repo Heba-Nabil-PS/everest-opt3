@@ -12,7 +12,7 @@ export const quoteFields: FieldSpec[] = [
   { name: "country", labelKey: "country", rules: [{ type: "required" }] },
   { name: "product", labelKey: "product", rules: [] },
   { name: "quantity", labelKey: "quantity", rules: [] },
-  { name: "message", labelKey: "message", rules: [{ type: "required" }, { type: "minLength", value: 12 }] },
+  { name: "message", labelKey: "inquiry", rules: [{ type: "required" }, { type: "minLength", value: 12 }] },
   { name: "consent", labelKey: "consent", rules: [{ type: "consent" }] },
 ];
 
@@ -28,13 +28,14 @@ export const contactFields: FieldSpec[] = [
   { name: "consent", labelKey: "consent", rules: [{ type: "consent" }] },
 ];
 
+/* CoolCare service request (client amend C2). */
 export const serviceFields: FieldSpec[] = [
   { name: "fullName", labelKey: "fullName", rules: [{ type: "required" }] },
   { name: "company", labelKey: "company", rules: [{ type: "required" }] },
   { name: "email", labelKey: "email", rules: [{ type: "required" }, { type: "email" }] },
-  { name: "phone", labelKey: "phone", rules: [{ type: "required" }, { type: "phone" }] },
-  { name: "serialNumber", labelKey: "serialNumber", rules: [{ type: "required" }] },
-  { name: "purchaseDate", labelKey: "purchaseDate", rules: [] },
+  { name: "phone", labelKey: "phone", rules: [{ type: "phone" }] },
+  { name: "country", labelKey: "country", rules: [{ type: "required" }] },
+  { name: "serialNumber", labelKey: "serialNumber", rules: [] },
   { name: "issue", labelKey: "issue", rules: [{ type: "required" }, { type: "minLength", value: 12 }] },
   { name: "consent", labelKey: "consent", rules: [{ type: "consent" }] },
 ];
@@ -62,15 +63,17 @@ export const careerFields: FieldSpec[] = [
   { name: "consent", labelKey: "consent", rules: [{ type: "consent" }] },
 ];
 
+/* The customization inquiry (one page, client amend P6). `options` carries the
+   ticked customization options as one comma-separated value. */
 export const customizeFields: FieldSpec[] = [
-  { name: "useCase", labelKey: "useCase", rules: [{ type: "required" }] },
-  { name: "capacity", labelKey: "capacity", rules: [{ type: "required" }] },
-  { name: "branding", labelKey: "branding", rules: [{ type: "required" }] },
-  { name: "quantity", labelKey: "quantity", rules: [{ type: "required" }] },
-  { name: "market", labelKey: "market", rules: [{ type: "required" }] },
-  { name: "fullName", labelKey: "fullName", rules: [{ type: "required" }] },
+  { name: "fullName", labelKey: "fullName", rules: [{ type: "required" }, { type: "minLength", value: 2 }] },
   { name: "company", labelKey: "company", rules: [{ type: "required" }] },
   { name: "email", labelKey: "email", rules: [{ type: "required" }, { type: "email" }] },
+  { name: "phone", labelKey: "phone", rules: [{ type: "phone" }] },
+  { name: "country", labelKey: "country", rules: [{ type: "required" }] },
+  { name: "quantity", labelKey: "quantity", rules: [] },
+  { name: "options", labelKey: "options", rules: [] },
+  { name: "message", labelKey: "project", rules: [{ type: "required" }] },
   { name: "consent", labelKey: "consent", rules: [{ type: "consent" }] },
 ];
 

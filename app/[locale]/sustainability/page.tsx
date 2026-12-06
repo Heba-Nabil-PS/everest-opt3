@@ -1,47 +1,26 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { PageHero } from "@/components/sections/PageHero";
-import { Section, SectionHeading, Shell } from "@/components/ui/Section";
-import { type IconName } from "@/components/ui/Icon";
-import { PhotoBackdrop } from "@/components/ui/PhotoBackdrop";
-import { Reveal } from "@/components/motion/Reveal";
+import { ExcellenceSwitch } from "@/components/sections/ExcellenceSwitch";
+import { Eyebrow, SectionHeading, Shell } from "@/components/ui/Section";
+import { ButtonLink } from "@/components/ui/Button";
+import { Icon } from "@/components/ui/Icon";
 import { BreadcrumbJsonLd } from "@/components/seo/JsonLd";
 import { site } from "@/lib/data/site";
 import { getDictionary } from "@/lib/i18n";
 import { localePath, type Locale } from "@/lib/i18n/config";
-import { StructureExplorer } from "@/components/sections/StructureExplorer";
 
-/**
- * One icon per core structure, in dictionary order: quality, product safety,
- * environment, occupational health and safety, labour, testing laboratory,
- * product marking, fair business practice.
- */
-const pillarIcons: IconName[] = [
-  "star",
-  "shield",
-  "leaf",
-  "users",
-  "building",
-  "gauge",
-  "document",
-  "lock",
-];
-
-/**
- * The certificate that evidences each core structure, keyed by its position
- * in the dictionary. Labour practices, product marking and fair business
- * practice carry no certificate of their own.
- */
-const structureCertificates: Record<number, string> = {
-  0: "/images/certifications/iso-9001.webp",
-  1: "/images/certifications/cb-iec-60335.webp",
-  2: "/images/certifications/iso-14001.webp",
-  3: "/images/certifications/iso-45001.webp",
-  5: "/images/certifications/iso-17025.webp",
+/** Client-supplied illustration per focus area, by id. "products" (D) has
+ *  none yet: the supplied file was a copy of the ISO/IEC 17025 badge. */
+const areaImages: Record<string, string | undefined> = {
+  climate: "/images/excellence/esg-climate.png",
+  energy: "/images/excellence/esg-energy.png",
+  manufacturing: "/images/excellence/esg-manufacturing.png",
+  people: "/images/excellence/esg-people.png",
+  "supply-chain": "/images/excellence/esg-supply-chain.png",
 };
 
-export async function generateMetadata(
-  props: PageProps<"/[locale]/sustainability">,
-): Promise<Metadata> {
+export async function generateMetadata(props: PageProps<"/[locale]/sustainability">): Promise<Metadata> {
   const { locale } = await props.params;
   const d = getDictionary(locale);
   return {
@@ -51,9 +30,12 @@ export async function generateMetadata(
   };
 }
 
-export default async function SustainabilityPage(
-  props: PageProps<"/[locale]/sustainability">,
-) {
+/**
+ * Sustainability (client amend S3): the ESG approach and six focus areas,
+ * then the way forward. Shares its template and switch with the Business
+ * Excellence page.
+ */
+export default async function SustainabilityPage(props: PageProps<"/[locale]/sustainability">) {
   const { locale } = await props.params;
   const typedLocale = locale as Locale;
   const d = getDictionary(locale);
@@ -70,92 +52,90 @@ export default async function SustainabilityPage(
       />
 
       <PageHero
-        image="/images/esg-nature.jpg"
-        eyebrow={s.hero.eyebrow}
+        image="/images/esg-solar.jpg"
+        eyebrow={d.excellence.sectionLabel}
         title={s.hero.headline}
         subline={s.hero.subline}
         crumbLabel={d.a11y.breadcrumb}
         crumbs={[{ label: d.common.home, href: path("/") }, { label: d.nav.sustainability }]}
-      >
-        {/* The three certifications a supplier file asks for first */}
-        <dl className="mt-10 grid max-w-3xl grid-cols-1 gap-3 sm:grid-cols-3">
-          {s.certifications.items.slice(0, 3).map((item) => (
-            <div key={item.code} className="glass-dark flex flex-col-reverse rounded-2xl p-5">
-              <dt className="text-sm text-glacier-200">{item.label}</dt>
-              <dd className="ltr-inline font-display text-2xl font-bold text-white">{item.code}</dd>
-            </div>
-          ))}
-        </dl>
-      </PageHero>
+      />
+
+      <ExcellenceSwitch current="sustainability" locale={typedLocale} dictionary={d} />
 
       {/* Approach */}
-      <Section tight aria-labelledby="approach-heading" className="overflow-hidden">
-        <div aria-hidden="true" className="absolute -end-32 -top-32 -z-10 h-96 w-96 rounded-full bg-energy/20 blur-3xl" />
-        <Shell className="grid gap-10 lg:grid-cols-[1fr_1.15fr] lg:items-start">
+      <section aria-labelledby="approach-heading" className="py-12 lg:py-16">
+        <Shell className="max-w-6xl text-center">
           <SectionHeading
             id="approach-heading"
-            eyebrow={s.intro.eyebrow}
-            title={s.intro.heading}
-          />
-          <Reveal as="div" stagger className="flex flex-col gap-5">
-            {s.intro.paragraphs.map((paragraph) => (
-              <p key={paragraph} className="max-w-[68ch] text-lg text-ink-muted">
-                {paragraph}
-              </p>
-            ))}
-          </Reveal>
-        </Shell>
-      </Section>
-
-      {/* The eight core structures */}
-      <Section tight aria-labelledby="pillars-heading">
-        <Shell>
-          <SectionHeading
-            id="pillars-heading"
-            title={s.pillars.heading}
-            intro={s.pillars.intro}
+            eyebrow={s.approach.eyebrow}
+            title={s.approach.heading}
             align="center"
+            inverse
+            animate={false}
             className="mx-auto"
           />
-
-          <StructureExplorer
-            items={s.pillars.items}
-            icons={pillarIcons}
-            certificates={structureCertificates}
-            viewLabel={s.certifications.viewLabel}
-            labels={{
-              zoomIn: d.a11y.zoomIn,
-              zoomOut: d.a11y.zoomOut,
-              resetZoom: d.a11y.resetZoom,
-              zoomHint: d.a11y.zoomHint,
-              closeDialog: d.a11y.closeDialog,
-            }}
-            className="mt-10"
-          />
+          <p className="mx-auto mt-5 max-w-[100ch] text-ink-inverse-muted lg:text-lg">{s.approach.body}</p>
         </Shell>
-      </Section>
+      </section>
 
-      {/* Testing laboratory */}
-      <Section tight ground="deep" aria-labelledby="lab-heading">
-        <PhotoBackdrop src="/images/rnd-lab.jpg" position="center 60%" />
-        <Shell className="relative">
-          <p className="text-2xs font-semibold uppercase tracking-[0.18em] text-glacier-300">{s.lab.eyebrow}</p>
-          <h2 id="lab-heading" className="mt-3 max-w-[26ch] text-3xl text-white lg:text-4xl">
-            {s.lab.heading}
-          </h2>
-          <p className="mt-5 max-w-[70ch] text-ink-inverse-muted">{s.lab.body}</p>
-
-          <Reveal as="dl" stagger className="mt-12 grid gap-8 sm:grid-cols-3">
-            {s.lab.stats.map((stat) => (
-              <div key={stat.label} className="flex flex-col-reverse border-s-2 border-energy ps-5">
-                <dt className="mt-2 text-sm text-white/75">{stat.label}</dt>
-                <dd className="ltr-inline font-display text-4xl font-bold text-white">{stat.value}</dd>
-              </div>
-            ))}
-          </Reveal>
+      {/* Focus areas */}
+      <section aria-labelledby="areas-heading" className="py-12 lg:py-16">
+        <Shell>
+          <SectionHeading id="areas-heading" eyebrow={s.areas.eyebrow} title={s.areas.heading} inverse animate={false} />
+          <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {s.areas.items.map((area, index) => {
+              const image = areaImages[area.id];
+              return (
+                <li key={area.id} className="panel-light flex flex-col overflow-hidden rounded-3xl">
+                  <div className="relative aspect-video bg-white">
+                    {image ? (
+                      <Image src={image} alt="" fill sizes="(min-width: 1024px) 30vw, (min-width: 640px) 50vw, 100vw" className="object-contain" />
+                    ) : (
+                      <div aria-hidden="true" className="absolute inset-0 grid place-items-center bg-ice text-glacier-600">
+                        <Icon name="leaf" size={32} className="h-14 w-14" />
+                      </div>
+                    )}
+                  </div>
+                  <div className="flex flex-1 flex-col border-t border-hairline p-6">
+                    <span className="grid h-7 w-7 place-items-center rounded-md bg-glacier-100 text-xs font-bold text-glacier-800">
+                      {String.fromCharCode(65 + index)}
+                    </span>
+                    <h3 className="mt-3 font-display text-xl leading-snug">{area.title}</h3>
+                    <p className="mt-2 text-sm text-ink-muted">{area.body}</p>
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
         </Shell>
-      </Section>
+      </section>
 
+      {/* Way forward */}
+      <section aria-labelledby="forward-heading" className="pb-16 pt-4 lg:pb-20">
+        <Shell>
+          <div className="flex flex-col gap-8 rounded-3xl border border-white/15 bg-[linear-gradient(135deg,#2b2a68,#131233)] p-8 lg:flex-row lg:items-center lg:justify-between lg:p-12">
+            <div>
+              <Eyebrow inverse>{s.closing.eyebrow}</Eyebrow>
+              <h2 id="forward-heading" className="mt-4 max-w-[36ch] text-3xl text-white md:text-4xl">
+                {s.closing.heading}
+              </h2>
+              {s.closing.paragraphs.map((paragraph) => (
+                <p key={paragraph.slice(0, 24)} className="mt-3 max-w-[88ch] text-white/75 lg:text-lg">
+                  {paragraph}
+                </p>
+              ))}
+            </div>
+            <div className="flex shrink-0 flex-wrap gap-3">
+              <ButtonLink href={path("/business-excellence")} icon="arrowRight">
+                {s.closing.primary}
+              </ButtonLink>
+              <ButtonLink href={path("/innovation")} variant="inverse">
+                {s.closing.secondary}
+              </ButtonLink>
+            </div>
+          </div>
+        </Shell>
+      </section>
     </>
   );
 }

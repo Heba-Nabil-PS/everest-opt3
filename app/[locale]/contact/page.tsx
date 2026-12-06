@@ -2,9 +2,7 @@ import type { Metadata } from "next";
 import { categories } from "@/lib/data/products";
 import { PageHero } from "@/components/sections/PageHero";
 import { Section, SectionHeading, Shell } from "@/components/ui/Section";
-import { PhotoBackdrop } from "@/components/ui/PhotoBackdrop";
 import { Icon, type IconName } from "@/components/ui/Icon";
-import { Reveal } from "@/components/motion/Reveal";
 import { ContactForm } from "@/components/forms/ContactForm";
 import { BreadcrumbJsonLd } from "@/components/seo/JsonLd";
 import { markets } from "@/lib/data/markets";
@@ -45,7 +43,6 @@ export default async function ContactPage(props: PageProps<"/[locale]/contact">)
   }[] = [
     { icon: "phone", label: d.contact.phoneLabel, value: <span className="ltr-inline">{site.phone}</span>, href: `tel:${site.phoneHref}` },
     { icon: "mail", label: d.contact.emailLabel, value: <span className="ltr-inline break-all">{site.email}</span>, href: `mailto:${site.email}` },
-    { icon: "whatsapp", label: d.utility.whatsapp, value: d.utility.whatsappHint, href: site.whatsappHref, external: true },
     {
       icon: "pin",
       label: d.contact.headOfficeLabel,
@@ -77,7 +74,7 @@ export default async function ContactPage(props: PageProps<"/[locale]/contact">)
       {/* Inquiry form with the direct contact details beside it */}
       <Section ground="muted" id="inquiry" aria-labelledby="contact-form-heading" className="scroll-mt-32">
         <Shell className="grid gap-8 lg:grid-cols-[1.45fr_1fr] lg:items-start lg:gap-10">
-          <div className="rounded-3xl border border-hairline bg-surface p-6 shadow-md sm:p-8 lg:p-10">
+          <div className="panel-dark rounded-3xl p-6 sm:p-8 lg:p-10">
             <SectionHeading
               id="contact-form-heading"
               eyebrow={d.contact.formEyebrow}
@@ -89,12 +86,16 @@ export default async function ContactPage(props: PageProps<"/[locale]/contact">)
                 locale={typedLocale}
                 dictionary={d}
                 defaultType={defaultType}
-                productOptions={categories.flatMap((category) =>
-                  category.subcategories.map((sub) => {
-                    const label = `${category.name[typedLocale]} · ${sub.name[typedLocale]}`;
-                    return { value: label, label };
-                  }),
-                )}
+                productOptions={[
+                  ...categories.flatMap((category) =>
+                    category.subcategories.map((sub) => {
+                      const label = `${category.name[typedLocale]} · ${sub.name[typedLocale]}`;
+                      return { value: label, label };
+                    }),
+                  ),
+                  /* "Custom" for a made-to-order cabinet (client amend CF2). */
+                  { value: d.contact.customOption, label: d.contact.customOption },
+                ]}
               />
             </div>
           </div>
@@ -147,71 +148,59 @@ export default async function ContactPage(props: PageProps<"/[locale]/contact">)
         </Shell>
       </Section>
 
-      {/* Regional contacts */}
-      <Section ground="deep" aria-labelledby="regional-heading">
-        <PhotoBackdrop src="/images/presence-port.jpg" />
-        <div aria-hidden="true" className="bg-grid-inverse absolute inset-0 -z-10 opacity-60" />
-
-        <Shell className="relative">
+      {/* Regional contacts: offices and manufacturing, then service (client amend CF2) */}
+      <section aria-labelledby="regional-heading" className="py-12 lg:py-16">
+        <Shell>
           <SectionHeading
             id="regional-heading"
             eyebrow={d.contact.regionalEyebrow}
-            title={d.presence.regionalHeading}
-            intro={d.presence.regionalIntro}
+            title={d.contact.regionalHeading}
+            intro={d.contact.regionalIntro}
             align="center"
             className="mx-auto"
             inverse
+            animate={false}
           />
 
-          <Reveal as="ul" stagger className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <h3 className="mt-12 font-display text-xl text-white">{d.contact.salesGroup}</h3>
+          <ul className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {regional.map((market) => (
-              <li
-                key={market.country}
-                className="glass-dark group relative flex h-full flex-col overflow-hidden rounded-2xl p-6 transition-[transform,border-color] duration-300 ease-[var(--ease-out-soft)] hover:-translate-y-1 hover:border-glacier-300/50"
-              >
-                {/* Accent line that grows on hover */}
-                <span
-                  aria-hidden="true"
-                  className="absolute inset-x-0 top-0 h-1 origin-left scale-x-0 bg-gradient-to-r from-glacier-400 to-steel transition-transform duration-500 group-hover:scale-x-100 rtl:origin-right"
-                />
-
-                <div className="flex items-center justify-between gap-3">
-                  <span className="grid h-12 w-12 place-items-center rounded-xl bg-gradient-to-br from-glacier-400 to-steel text-white shadow-[0_8px_20px_-6px_rgb(44_186_226/0.6)]">
-                    <Icon name="globe" size={24} />
-                  </span>
-                  <span className="ltr-inline rounded-full border border-white/15 px-2.5 py-0.5 font-display text-xs font-semibold tracking-[0.14em] text-white/70">
-                    {market.country}
-                  </span>
-                </div>
-
-                <h3 className="mt-5 text-xl text-white">{market.name[typedLocale]}</h3>
-                <p className="mt-1 text-sm text-ink-inverse-muted">{market.contact!.label[typedLocale]}</p>
-
-                <div className="mt-5 flex flex-col gap-2 border-t border-white/10 pt-4 text-sm">
+              <li key={market.country} className="panel-dark panel-dark-hover flex h-full flex-col rounded-2xl p-6">
+                <h4 className="font-display text-lg font-bold text-ink-strong">{market.name[typedLocale]}</h4>
+                <p className="mt-1 text-sm text-ink-muted">{market.contact!.label[typedLocale]}</p>
+                <div className="mt-4 flex flex-col gap-2 border-t border-hairline pt-4 text-sm">
                   {market.contact!.phone ? (
-                    <a
-                      href={`tel:${market.contact!.phone.replace(/\s/g, "")}`}
-                      className="inline-flex min-h-6 items-center gap-2 text-white no-underline transition-colors hover:text-glacier-300"
-                    >
-                      <Icon name="phone" size={16} className="text-glacier-300" />
+                    <a href={`tel:${market.contact!.phone.replace(/\s/g, "")}`} className="inline-flex min-h-6 items-center gap-2 text-ink-strong no-underline hover:text-glacier-600">
+                      <Icon name="phone" size={16} className="text-glacier-600" />
                       <span className="ltr-inline">{market.contact!.phone}</span>
                     </a>
                   ) : null}
                   {market.contact!.email ? (
-                    <a
-                      href={`mailto:${market.contact!.email}`}
-                      className="inline-flex min-h-6 items-center gap-2 break-all text-white no-underline transition-colors hover:text-glacier-300"
-                    >
-                      <Icon name="mail" size={16} className="text-glacier-300" />
+                    <a href={`mailto:${market.contact!.email}`} className="inline-flex min-h-6 items-center gap-2 break-all text-ink-strong no-underline hover:text-glacier-600">
+                      <Icon name="mail" size={16} className="text-glacier-600" />
                       <span className="ltr-inline">{market.contact!.email}</span>
                     </a>
                   ) : null}
                 </div>
               </li>
             ))}
-          </Reveal>
+          </ul>
+
+          <h3 className="mt-12 font-display text-xl text-white">{d.contact.serviceGroup}</h3>
+          <ul className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {d.services.contacts.teams.map((team) => (
+              <li key={team.email} className="panel-dark panel-dark-hover flex h-full flex-col rounded-2xl p-6">
+                <p className="text-2xs font-semibold uppercase tracking-[0.14em] text-glacier-600">{team.region}</p>
+                <h4 className="mt-2 font-display text-lg font-bold text-ink-strong">{team.name}</h4>
+                <a href={`mailto:${team.email}`} className="mt-4 inline-flex min-h-6 items-center gap-2 break-all border-t border-hairline pt-4 text-sm text-ink-strong no-underline hover:text-glacier-600">
+                  <Icon name="mail" size={16} className="text-glacier-600" />
+                  <span className="ltr-inline">{team.email}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
         </Shell>
-      </Section>
+      </section>
     </>
   );
 }

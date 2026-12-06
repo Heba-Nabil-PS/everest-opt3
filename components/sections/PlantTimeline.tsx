@@ -75,13 +75,13 @@ export function PlantTimeline({
         {heading}
       </h2>
 
-      <ol className="relative mt-10 grid gap-7 lg:grid-cols-6 lg:gap-4">
+      <ol className="relative mt-10 grid gap-7 lg:grid-cols-5 lg:gap-4">
         {/* Desktop track, centred on the markers. */}
-        <span aria-hidden="true" className="absolute inset-x-[8.33%] top-[3.9rem] hidden h-px bg-white/10 lg:block" />
+        <span aria-hidden="true" className="absolute inset-x-[10%] top-[3.9rem] hidden h-px bg-white/10 lg:block" />
         <span
           aria-hidden="true"
           data-track="x"
-          className="absolute inset-x-[8.33%] top-[3.9rem] hidden h-px origin-left bg-gradient-to-r from-glacier-400/40 via-glacier-300 to-glacier-400 rtl:origin-right lg:block"
+          className="absolute inset-x-[10%] top-[3.9rem] hidden h-px origin-left bg-gradient-to-r from-glacier-400/40 via-glacier-300 to-glacier-400 rtl:origin-right lg:block"
         >
           <span className="track-light absolute -top-[3px] block h-[7px] w-10 -translate-x-1/2 rounded-full bg-glacier-200 shadow-[0_0_18px_4px_rgb(116_215_242/0.8)] blur-[1px]" />
         </span>
@@ -128,8 +128,8 @@ export function PlantTimeline({
                 <div
                   data-card
                   className={cn(
-                    "glass-chip w-full rounded-2xl p-4 transition-[transform,border-color,background-color] duration-500 ease-[var(--ease-smooth)] group-hover:-translate-y-1 group-hover:border-glacier-300/60 lg:order-3 lg:mt-2 lg:flex-1",
-                    upcoming && "border-glacier-300/50 bg-glacier-400/10",
+                    "w-full rounded-2xl border border-white/10 bg-white/[0.05] p-4 lg:order-3 lg:mt-2 lg:flex-1",
+                    upcoming && "border-glacier-400/70 bg-glacier-400/10",
                   )}
                 >
                   {upcoming ? (
@@ -137,8 +137,8 @@ export function PlantTimeline({
                       {upcomingLabel}
                     </span>
                   ) : null}
-                  <span className="block text-sm font-semibold text-white">{plant.place}</span>
-                  <span className="mt-1 block text-xs text-white/60">{plant.role}</span>
+                  <span className="block text-sm font-semibold text-ink-strong">{plant.place}</span>
+                  <span className="mt-1 block text-xs text-ink-muted">{plant.role}</span>
                 </div>
               </div>
             </li>

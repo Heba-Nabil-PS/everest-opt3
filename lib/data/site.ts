@@ -29,6 +29,8 @@ export type NavKey =
   | "industries"
   | "innovation"
   | "sustainability"
+  | "businessExcellence"
+  | "excellenceSustainability"
   | "services"
   | "resources"
   | "news"
@@ -82,7 +84,14 @@ const navArrangements: Record<1 | 2, { main: NavItem[]; utility: { key: NavKey; 
       },
       { key: "about", href: "/about" },
       { key: "innovation", href: "/innovation" },
-      { key: "sustainability", href: "/sustainability" },
+      {
+        key: "excellenceSustainability",
+        href: "/business-excellence",
+        menu: [
+          { key: "businessExcellence", href: "/business-excellence" },
+          { key: "sustainability", href: "/sustainability" },
+        ],
+      },
       { key: "presence", href: "/global-presence" },
       { key: "contact", href: "/contact" },
     ],

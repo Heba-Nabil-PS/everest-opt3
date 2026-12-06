@@ -46,25 +46,25 @@ export function ServiceForm({
               name="phone"
               type="tel"
               label={d.forms.fields.phone}
+              optionalSuffix={d.forms.optionalSuffix}
               autoComplete="tel"
-              required
               error={state.errors.phone}
               defaultValue={state.values?.phone}
             />
             <TextField
-              name="serialNumber"
-              label={d.forms.fields.serialNumber}
+              name="country"
+              label={d.forms.fields.country}
+              autoComplete="country-name"
               required
-              error={state.errors.serialNumber}
-              defaultValue={state.values?.serialNumber}
+              error={state.errors.country}
+              defaultValue={state.values?.country}
             />
             <TextField
-              name="purchaseDate"
-              type="date"
-              label={d.forms.fields.purchaseDate}
+              name="serialNumber"
+              label={d.forms.fields.serialNumber}
               optionalSuffix={d.forms.optionalSuffix}
-              error={state.errors.purchaseDate}
-              defaultValue={state.values?.purchaseDate}
+              error={state.errors.serialNumber}
+              defaultValue={state.values?.serialNumber}
             />
           </div>
 

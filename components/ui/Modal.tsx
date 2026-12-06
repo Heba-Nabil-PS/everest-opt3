@@ -189,7 +189,7 @@ export function Modal({
             type="button"
             onClick={close}
             aria-label={closeLabel}
-            className="grid h-11 w-11 shrink-0 place-items-center rounded-lg border border-hairline text-ink-muted transition-colors hover:border-navy-300 hover:text-ink-strong"
+            className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-white/20 text-white/80 transition-colors hover:border-glacier-400 hover:text-glacier-300"
           >
             <Icon name="close" size={20} />
           </button>

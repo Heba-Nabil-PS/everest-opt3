@@ -6,7 +6,7 @@ export const chrome = {
   meta: {
     siteName: "إيفرست الصناعية",
     legalName: "مجموعة إيفرست الصناعية",
-    tagline: "نُبرّد أكبر العلامات التجارية في العالم منذ عام 1981.",
+    tagline: "ملتزمون بالتميّز",
     defaultDescription:
       "تُصنّع إيفرست الصناعية حلول التبريد التجاري لكبرى علامات المشروبات والسلع الاستهلاكية. أكثر من 45 عاماً، وأكثر من 4 ملايين وحدة تبريد، وحضور في 86 دولة.",
   },
@@ -80,6 +80,8 @@ export const chrome = {
     industries: "القطاعات",
     innovation: "البحث والتطوير",
     sustainability: "الاستدامة",
+    businessExcellence: "التميّز المؤسسي",
+    excellenceSustainability: "التميّز المؤسسي والاستدامة",
     services: "Everest CoolCare (خدمات ما بعد البيع)",
     resources: "المصادر",
     news: "الأخبار",
@@ -90,6 +92,11 @@ export const chrome = {
     distributors: "كن موزّعاً معتمداً",
     customize: "صمّم ثلاجتك",
     quote: "اطلب عرض سعر",
+  },
+
+  navHints: {
+    businessExcellence: "الشهادات واعتمادات المنتجات والامتثال التنظيمي",
+    sustainability: "مجالات تركيزنا في الحوكمة البيئية والاجتماعية والطريق إلى الأمام",
   },
 
   megaMenu: {
@@ -218,16 +225,19 @@ export const chrome = {
       capacity: "السعة المطلوبة",
       branding: "متطلبات العلامة التجارية",
       timeline: "موعد التسليم المطلوب",
-      message: "أخبرنا بما تحتاج إلى تبريده",
+      message: "الرسالة",
+      inquiry: "الاستفسار",
       messagePlaceholder:
         "عدد المنافذ، وأحجام العبوات، ودرجة الحرارة المستهدفة، والعلامة التجارية، وموعد التسليم — كلما زادت التفاصيل كان عرضنا أدق.",
       serialNumber: "الرقم التسلسلي للوحدة",
       purchaseDate: "تاريخ الشراء",
-      issue: "ما المشكلة التي تواجهها الوحدة؟",
+      issue: "ما الذي تحتاج المساعدة فيه؟",
       cv: "أرفق سيرتك الذاتية",
       cvHint: "ملف PDF أو Word، بحجم أقصاه 5 ميجابايت.",
       portfolio: "العلامات التجارية والأسواق التي توزّعها حالياً",
       annualVolume: "الحجم السنوي التقديري",
+      options: "الخيارات التي تهمّك",
+      project: "حدّثنا عن مشروعك",
       consent: "أوافق على أن تتواصل معي إيفرست بخصوص هذا الطلب.",
       newsletterConsent: "أرسلوا لي مستجدّات إيفرست عن المنتجات والاستدامة.",
     },
@@ -323,6 +333,7 @@ export const chrome = {
     links: {
       about: "من نحن",
       innovation: "البحث والتطوير",
+      businessExcellence: "التميّز المؤسسي",
       sustainability: "الاستدامة (ESG)",
       presence: "حضورنا العالمي",
       news: "الأخبار والمستجدّات",

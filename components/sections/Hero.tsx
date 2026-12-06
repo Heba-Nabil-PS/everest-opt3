@@ -18,47 +18,48 @@ export function Hero({ locale, dictionary: d }: { locale: Locale; dictionary: Di
   const path = (p: string) => localePath(locale, p);
   const h = d.home;
 
+  const s = h.hero.carousel.slides;
   const slides: HeroSlide[] = [
     {
       id: "brand",
       image: "/images/hero-factory.jpg",
-      tab: h.discover.heading,
-      title: h.hero.headline,
-      body: h.hero.carousel.bodies.brand,
+      tab: s.brand.tab,
+      title: s.brand.title,
+      body: s.brand.body,
       cta: { quote: true, label: h.hero.primaryCta },
       secondary: { href: path("/products"), label: h.hero.secondaryCta },
     },
     {
       id: "ranges",
       image: "/images/products-hero.jpg",
-      tab: h.categories.eyebrow,
-      title: h.categories.heading,
-      body: h.hero.carousel.bodies.ranges,
-      cta: { href: path("/products"), label: h.categories.cta },
+      tab: s.ranges.tab,
+      title: s.ranges.title,
+      body: s.ranges.body,
+      cta: { href: path("/products"), label: s.ranges.cta },
     },
     {
       id: "technology",
       image: "/images/rnd-lab.jpg",
-      tab: h.technology.eyebrow,
-      title: h.technology.heading,
-      body: h.hero.carousel.bodies.technology,
-      cta: { href: path("/innovation"), label: h.technology.cta },
+      tab: s.technology.tab,
+      title: s.technology.title,
+      body: s.technology.body,
+      cta: { href: path("/innovation"), label: s.technology.cta },
     },
     {
       id: "sustainability",
       image: "/images/esg-solar.jpg",
-      tab: h.sustainability.eyebrow,
-      title: h.sustainability.heading,
-      body: h.hero.carousel.bodies.sustainability,
-      cta: { href: path("/sustainability"), label: h.sustainability.cta },
+      tab: s.sustainability.tab,
+      title: s.sustainability.title,
+      body: s.sustainability.body,
+      cta: { href: path("/sustainability"), label: s.sustainability.cta },
     },
     {
       id: "presence",
       image: "/images/presence-port.jpg",
-      tab: h.presence.eyebrow,
-      title: h.presence.heading,
-      body: h.hero.carousel.bodies.presence,
-      cta: { href: path("/global-presence"), label: h.presence.cta },
+      tab: s.presence.tab,
+      title: s.presence.title,
+      body: s.presence.body,
+      cta: { href: path("/global-presence"), label: s.presence.cta },
     },
   ];
 

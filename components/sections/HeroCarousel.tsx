@@ -7,7 +7,7 @@ import { ButtonLink } from "@/components/ui/Button";
 import { QuoteButton } from "@/components/forms/QuoteButton";
 import { Icon } from "@/components/ui/Icon";
 import { Magnetic } from "@/components/motion/Magnetic";
-import { gsap, isRtl, motion, prefersReducedMotion, registerGsap } from "@/lib/motion";
+import { gsap, isRtl, motion, registerGsap } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
 export interface HeroSlide {
@@ -39,10 +39,8 @@ const subscribeReduced = (callback: () => void) => {
 /**
  * The home hero as a cinematic slideshow.
  *
- * Change of slide: the new photograph wipes in from the reading direction
- * while the old one slides away beneath it, the old headline drops out of its
- * masks and the new one rises word by word. Each photo then drifts in a slow
- * zoom for its dwell time.
+ * Change of slide: a calm crossfade of photograph and copy. (Wipes, zooms and
+ * word-by-word reveals were removed at the client's request for less motion.)
  *
  * - The first slide paints with the document (CSS entrance, real `h1`), so
  *   the LCP never waits for JavaScript. Later slides use `h2`.
@@ -67,7 +65,6 @@ export function HeroCarousel({ slides, labels, interval = 7000 }: HeroCarouselPr
   const previous = useRef(0);
   const direction = useRef<1 | -1>(1);
   const timeline = useRef<gsap.core.Timeline | null>(null);
-  const drift = useRef<gsap.core.Tween | null>(null);
   const total = slides.length;
 
   const running = !userPaused && !reduced && !focusInside && inView && pageVisible;
@@ -119,69 +116,29 @@ export function HeroCarousel({ slides, labels, interval = 7000 }: HeroCarouselPr
         return;
       }
 
-      const dir = direction.current;
-      /* "Next" arrives from the end side of the reading direction. */
-      const fromEnd = dir === 1 !== isRtl();
-      const clipFrom = fromEnd ? "inset(0% 0% 0% 100%)" : "inset(0% 100% 0% 0%)";
-      const away = fromEnd ? -12 : 12;
-
-      const inImage = inMedia.querySelector("img");
-      const outImage = outMedia.querySelector("img");
-
+      /* A calm crossfade: the client asked for less motion, so no wipes,
+         zooms or word-by-word reveals between slides. */
       gsap.set(outMedia, { zIndex: 1, visibility: "visible" });
-      gsap.set(inMedia, { zIndex: 2, visibility: "visible" });
+      gsap.set(inMedia, { zIndex: 2, visibility: "visible", clipPath: "none" });
       gsap.set(inText, { visibility: "visible" });
+      gsap.set(inText.querySelectorAll("[data-word], [data-fade]"), { clearProps: "all" });
 
       const tl = gsap.timeline({
         defaults: { overwrite: "auto" },
         onComplete: () => {
           gsap.set([outMedia, outText], { visibility: "hidden" });
           gsap.set(outMedia, { zIndex: 0 });
-          if (outImage) gsap.set(outImage, { clearProps: "transform" });
+          gsap.set(outText, { clearProps: "opacity" });
         },
       });
 
-      tl.fromTo(inMedia, { clipPath: clipFrom }, { clipPath: "inset(0% 0% 0% 0%)", duration: 1.2, ease: motion.ease.expressive }, 0);
-      if (inImage) {
-        tl.fromTo(inImage, { scale: 1.28, xPercent: -away / 2 }, { scale: 1.04, xPercent: 0, duration: 1.8, ease: motion.ease.smooth }, 0);
-        /* Slow drift for the dwell time — its own tween, so finishing the
-           transition early never jumps the zoom. */
-        drift.current?.kill();
-        drift.current = gsap.to(inImage, { scale: 1.12, duration: interval / 1000 + 1.5, ease: "none", delay: 1.8 });
-      }
-      if (outImage) tl.to(outImage, { xPercent: away, duration: 1.2, ease: motion.ease.expressive }, 0);
-
-      tl.to(outText.querySelectorAll("[data-word]"), { yPercent: -130, duration: 0.5, ease: "power3.in", stagger: 0.02 }, 0);
-      tl.to(outText.querySelectorAll("[data-fade]"), { opacity: 0, y: -16, duration: 0.4, ease: "power2.in" }, 0);
-
-      tl.fromTo(
-        inText.querySelectorAll("[data-word]"),
-        { yPercent: 130, rotate: 3 },
-        { yPercent: 0, rotate: 0, duration: 1, ease: motion.ease.smooth, stagger: motion.stagger.text * 1.5 },
-        0.45,
-      );
-      tl.fromTo(
-        inText.querySelectorAll("[data-fade]"),
-        { opacity: 0, y: 24 },
-        { opacity: 1, y: 0, duration: 0.8, ease: motion.ease.smooth, stagger: motion.stagger.items },
-        0.7,
-      );
+      tl.fromTo(inMedia, { opacity: 0 }, { opacity: 1, duration: 0.9, ease: motion.ease.inOut }, 0);
+      tl.to(outText, { opacity: 0, duration: 0.35, ease: "power2.in" }, 0);
+      tl.fromTo(inText, { opacity: 0 }, { opacity: 1, duration: 0.6, ease: motion.ease.standard }, 0.35);
 
       timeline.current = tl;
     },
     { scope: root, dependencies: [active, reduced] },
-  );
-
-  /* Slow drift on the first slide as well. */
-  useGSAP(
-    () => {
-      registerGsap();
-      const image = root.current?.querySelector('[data-slide-media="0"] img');
-      if (!image || reduced) return;
-      gsap.fromTo(image, { scale: 1.2 }, { scale: 1.04, duration: 2.4, ease: motion.ease.smooth });
-      drift.current = gsap.to(image, { scale: 1.12, duration: interval / 1000 + 1, ease: "none", delay: 2.4 });
-    },
-    { scope: root, dependencies: [reduced] },
   );
 
   /* --- Pause conditions --------------------------------------------------- */
@@ -408,7 +365,7 @@ export function HeroCarousel({ slides, labels, interval = 7000 }: HeroCarouselPr
                           /* Re-keyed per slide, so the bar restarts; its end advances the slide. */
                           key={`progress-${active}`}
                           onAnimationEnd={() => {
-                            if (!prefersReducedMotion()) goTo(active + 1, 1);
+                            if (!reduced) goTo(active + 1, 1);
                           }}
                           className="hero-progress absolute inset-0 origin-left bg-glacier-400 rtl:origin-right"
                           style={{

@@ -24,6 +24,7 @@ export function Footer({ locale, dictionary: d }: { locale: Locale; dictionary: 
       links: [
         { label: d.footer.links.about, href: path("/about") },
         { label: d.footer.links.innovation, href: path("/innovation") },
+        { label: d.footer.links.businessExcellence, href: path("/business-excellence") },
         { label: d.footer.links.sustainability, href: path("/sustainability") },
         { label: d.footer.links.presence, href: path("/global-presence") },
         { label: d.footer.links.news, href: path("/news") },
@@ -45,7 +46,6 @@ export function Footer({ locale, dictionary: d }: { locale: Locale; dictionary: 
       links: [
         { label: d.footer.links.brochures, href: path("/resources#brochures") },
         { label: d.footer.links.manuals, href: path("/resources#manuals") },
-        { label: d.footer.links.faqs, href: path("/resources#faqs") },
         { label: d.footer.links.gallery, href: path("/resources#gallery") },
       ],
     },
@@ -73,12 +73,13 @@ export function Footer({ locale, dictionary: d }: { locale: Locale; dictionary: 
           </QuoteButton>
         </div>
 
-        {/* Every link, grouped by a small caption, stacked one per line per group. */}
-        <nav aria-label={d.a11y.footerNavigation} className="grid gap-8 border-b border-white/10 py-8 sm:grid-cols-3">
-          {groups.map((group) => (
-            <div key={group.heading}>
-              <h2 className="text-2xs font-semibold uppercase tracking-[0.18em] text-glacier-300">{group.heading}</h2>
-              <ul className="mt-3 flex flex-col gap-1.5">
+        {/* Every link, grouped by a small caption, stacked one per line per group.
+            Phones fold each group into a tap-to-open row; wider screens show
+            the three columns open. */}
+        <nav aria-label={d.a11y.footerNavigation} className="grid border-b border-white/10 sm:grid-cols-3 sm:gap-8 sm:py-8">
+          {groups.map((group) => {
+            const links = (
+              <ul className="flex flex-col gap-1.5">
                 {group.links.map((link) => (
                   <li key={`${group.heading}-${link.label}`}>
                     <Link
@@ -90,8 +91,28 @@ export function Footer({ locale, dictionary: d }: { locale: Locale; dictionary: 
                   </li>
                 ))}
               </ul>
-            </div>
-          ))}
+            );
+            return (
+              <div key={group.heading}>
+                <details className="group border-t border-white/10 first:border-t-0 sm:hidden">
+                  <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 [&::-webkit-details-marker]:hidden">
+                    <h2 className="text-2xs font-semibold uppercase tracking-[0.18em] text-glacier-300">{group.heading}</h2>
+                    <span
+                      aria-hidden="true"
+                      className="grid h-8 w-8 shrink-0 place-items-center rounded-full border border-white/20 text-white/80 transition-[background-color,border-color,color] duration-300 group-open:border-glacier-400 group-open:bg-glacier-400/15 group-open:text-glacier-300"
+                    >
+                      <Icon name="chevronDown" size={16} className="transition-transform duration-300 group-open:rotate-180" />
+                    </span>
+                  </summary>
+                  <div className="pb-4">{links}</div>
+                </details>
+                <div className="max-sm:hidden">
+                  <h2 className="text-2xs font-semibold uppercase tracking-[0.18em] text-glacier-300">{group.heading}</h2>
+                  <div className="mt-3">{links}</div>
+                </div>
+              </div>
+            );
+          })}
         </nav>
 
         {/* Closing strip: contact, marketplaces, certifications, socials, legal — one row on wide screens. */}
@@ -105,7 +126,7 @@ export function Footer({ locale, dictionary: d }: { locale: Locale; dictionary: 
               <Icon name="mail" size={16} className="text-glacier-300" />
               <span className="ltr-inline">{site.email}</span>
             </a>
-            <span className="ltr-inline hidden text-white/40 md:inline">{isoLine}</span>
+            <span className="ltr-inline hidden text-white/60 md:inline">{isoLine}</span>
           </div>
 
           <div className="flex flex-wrap items-center gap-4">
@@ -171,8 +192,9 @@ export function Footer({ locale, dictionary: d }: { locale: Locale; dictionary: 
           <Link href={path("/terms")} className="inline-flex min-h-6 items-center no-underline hover:text-white">
             {d.footer.legal.terms}
           </Link>
-          <span aria-hidden="true">·</span>
-          <p>{t(d.footer.legal.copyright, { year: new Date().getFullYear() })}</p>
+          {/* On phones the copyright takes its own line, so no trailing dot. */}
+          <span aria-hidden="true" className="max-sm:hidden">·</span>
+          <p className="max-sm:w-full">{t(d.footer.legal.copyright, { year: new Date().getFullYear() })}</p>
         </div>
       </div>
     </footer>

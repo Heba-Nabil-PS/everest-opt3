@@ -55,28 +55,39 @@ export function Shell({
 export function Eyebrow({
   children,
   inverse,
+  centered,
   className,
 }: {
   children: React.ReactNode;
   inverse?: boolean;
+  /** Draw the rule on both sides, so a centred eyebrow reads as centred. */
+  centered?: boolean;
   className?: string;
 }) {
+  const rule = (
+    <span
+      aria-hidden="true"
+      className={cn(
+        "inline-block h-px w-6 shrink-0",
+        inverse ? "bg-glacier-300/60" : "bg-glacier-400",
+        /* A long centred eyebrow wraps on phones, which would strand its
+           rules at the screen edges: there it stands on its own. */
+        centered && "max-sm:hidden",
+      )}
+    />
+  );
   return (
     <p
       className={cn(
         "inline-flex items-center gap-2 text-2xs font-semibold uppercase tracking-[0.18em]",
+        centered && "justify-center text-center",
         inverse ? "text-glacier-300" : "text-glacier-600",
         className,
       )}
     >
-      <span
-        aria-hidden="true"
-        className={cn(
-          "inline-block h-px w-6",
-          inverse ? "bg-glacier-300/60" : "bg-glacier-400",
-        )}
-      />
+      {rule}
       {children}
+      {centered ? rule : null}
     </p>
   );
 }
@@ -152,10 +163,10 @@ export function SectionHeading({
       {eyebrow ? (
         animate ? (
           <Reveal animation="fade">
-            <Eyebrow inverse={inverse}>{eyebrow}</Eyebrow>
+            <Eyebrow inverse={inverse} centered={align === "center"}>{eyebrow}</Eyebrow>
           </Reveal>
         ) : (
-          <Eyebrow inverse={inverse}>{eyebrow}</Eyebrow>
+          <Eyebrow inverse={inverse} centered={align === "center"}>{eyebrow}</Eyebrow>
         )
       ) : null}
 

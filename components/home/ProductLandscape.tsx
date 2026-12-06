@@ -7,7 +7,7 @@ import { useGSAP } from "@gsap/react";
 import { getLenis } from "@/components/motion/SmoothScroll";
 import { ProductMorph } from "@/components/product/ProductMorph";
 import { Icon } from "@/components/ui/Icon";
-import { gsap, isRtl, motion, prefersReducedMotion, registerGsap, ScrollTrigger } from "@/lib/motion";
+import { gsap, isRtl, motion, registerGsap, ScrollTrigger } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
 export interface LandscapeProduct {
@@ -82,9 +82,12 @@ export function ProductLandscape({
   const [reducedMotion, setReducedMotion] = useState(true);
 
   useEffect(() => {
-    const update = () => setReducedMotion(prefersReducedMotion());
-    update();
+    /* The visitor's own reduced-motion setting only. The site-wide calm mode
+       (html.motion-off) does not apply here: the client asked to keep both
+       range sections as they are (amend H3), ticker and drag included. */
     const query = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const update = () => setReducedMotion(query.matches);
+    update();
     query.addEventListener("change", update);
     return () => query.removeEventListener("change", update);
   }, []);
@@ -362,9 +365,14 @@ export function ProductLandscape({
         {rows.map((row, rowIndex) => {
           const cfg = LAYERS[rowIndex];
           return (
+            /* Rows are laid out left to right in both languages: the drift
+               wraps within [-width, 0], which assumes the row starts at the
+               left edge. In Arabic an RTL row starts at the right edge and the
+               wrap carried a whole row out of view. Each item switches back to
+               RTL for its own label. */
             <div
               key={row.key}
-              className="overflow-hidden [mask-image:linear-gradient(90deg,transparent,#000_6%,#000_94%,transparent)]"
+              className="overflow-hidden [direction:ltr] [mask-image:linear-gradient(90deg,transparent,#000_6%,#000_94%,transparent)]"
             >
               <ul
                 ref={(el) => {
@@ -384,7 +392,7 @@ export function ProductLandscape({
                       data-landscape-item
                       data-duplicate={rep === 0 ? undefined : "true"}
                       aria-hidden={rep === 0 ? undefined : "true"}
-                      className="landscape-item shrink-0"
+                      className="landscape-item shrink-0 rtl:[direction:rtl]"
                       style={{ marginTop: OFFSET_Y[i % OFFSET_Y.length] }}
                     >
                       <ProductNode
@@ -447,12 +455,6 @@ function ProductNode({
                 <Icon name="box" size={32} className="text-white/40" />
               </span>
             )}
-
-            {item.featured ? (
-              <span className="absolute bottom-2 start-2 z-10 grid h-6 w-6 place-items-center rounded-full bg-navy-950/85 text-glacier-200">
-                <Icon name="star" size={16} className="h-3 w-3" />
-              </span>
-            ) : null}
 
             {/* Explore — revealed over the product, so it never shifts the row. */}
             <span

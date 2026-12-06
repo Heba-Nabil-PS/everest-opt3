@@ -54,6 +54,17 @@ const paths = {
   temperature: "M10 14.5V5a2 2 0 1 1 4 0v9.5a4 4 0 1 1-4 0ZM12 17.5h.01",
   lock: "M6 11h12v9H6v-9ZM8.5 11V7.5a3.5 3.5 0 0 1 7 0V11",
   sparkle: "M12 3v5M12 16v5M4.5 12h5M14.5 12h5M6.7 6.7l3 3M14.3 14.3l3 3M17.3 6.7l-3 3M9.7 14.3l-3 3",
+  /* Customization options. */
+  palette:
+    "M12 21a9 9 0 1 1 9-9c0 2.5-2 3.5-3.5 3.5H15a1.5 1.5 0 0 0-1 2.6A1.7 1.7 0 0 1 12 21ZM7.5 11h.01M10 7.5h.01M14.5 7.5h.01M17 11h.01",
+  monitor: "M3 5h18v11H3zM8 20h8M12 16v4",
+  etch: "M5 3h14v18H5zM9 9l2 2 4-4M8 15h8",
+  panels: "M4 3h16v18H4zM9.3 3v18M14.7 3v18",
+  shelves: "M5 3v18M19 3v18M5 8h14M5 13h14M5 18h14",
+  chip: "M7 7h10v10H7zM10 10h4v4h-4zM10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4",
+  camera: "M4 8h3l2-3h6l2 3h3v11H4zM12 16.5a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z",
+  bulb: "M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3Z",
+  door: "M6 3h12v18H6zM14.5 12h.01",
 } as const;
 
 export type IconName = keyof typeof paths;

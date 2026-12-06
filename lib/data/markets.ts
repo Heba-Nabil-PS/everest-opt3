@@ -5,7 +5,7 @@ import type { Market } from "./types";
  * <WorldMap>: x = (longitude + 180) / 3.6, y = (90 − latitude) / 1.8.
  *
  * Factory footprint per the 2026 client questionnaire: UAE, Egypt, Sri Lanka,
- * Saudi Arabia, plus India (new) and Syria (planned re-operation).
+ * Saudi Arabia, plus India (new).
  */
 export const markets: Market[] = [
   {
@@ -99,20 +99,6 @@ export const markets: Market[] = [
       note: {
         en: "A new factory built with Varun Beverages to serve South Asia's fastest-growing beverage market from inside it.",
         ar: "مصنع جديد بالشراكة مع فارون للمشروبات لخدمة أسرع أسواق المشروبات نمواً في جنوب آسيا من داخلها.",
-      },
-    },
-  },
-  {
-    country: "SY",
-    name: { en: "Syria", ar: "سوريا" },
-    status: "future",
-    position: { x: 60.1, y: 31.4 },
-    factory: {
-      status: "planned",
-      role: { en: "Damascus plant", ar: "مصنع دمشق" },
-      note: {
-        en: "Plans are in place to re-operate the Damascus facility and supply the Levant locally again.",
-        ar: "توجد خطط لإعادة تشغيل منشأة دمشق وتزويد المشرق محلياً من جديد.",
       },
     },
   },

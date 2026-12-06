@@ -123,7 +123,7 @@ export function SearchDialog({ open, onClose, dictionary: d, entries }: SearchDi
             type="button"
             onClick={onClose}
             aria-label={d.a11y.closeSearch}
-            className="-me-3 grid h-11 w-11 shrink-0 place-items-center rounded-full text-ink-muted hover:bg-surface hover:text-ink-strong"
+            className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-white/20 text-white/80 transition-colors hover:border-glacier-400 hover:text-glacier-300"
           >
             <Icon name="close" size={20} />
           </button>

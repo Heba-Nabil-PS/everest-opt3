@@ -71,6 +71,7 @@ export function buildSearchIndex(locale: Locale, d: Dictionary): SearchEntry[] {
     { id: "page-products", title: d.nav.products, detail: d.products.hero.subline, href: path("/products") },
     { id: "page-industries", title: d.nav.industries, detail: d.industries.hero.subline, href: path("/industries") },
     { id: "page-innovation", title: d.nav.innovation, detail: d.innovation.hero.subline, href: path("/innovation") },
+    { id: "page-business-excellence", title: d.nav.businessExcellence, detail: d.excellence.hero.subline, href: path("/business-excellence") },
     { id: "page-sustainability", title: d.nav.sustainability, detail: d.sustainability.hero.subline, href: path("/sustainability") },
     { id: "page-services", title: d.nav.services, detail: d.services.hero.subline, href: path("/services") },
     { id: "page-resources", title: d.nav.resources, detail: d.resources.hero.subline, href: path("/resources") },
@@ -80,7 +81,7 @@ export function buildSearchIndex(locale: Locale, d: Dictionary): SearchEntry[] {
     { id: "page-contact", title: d.nav.contact, detail: d.contact.hero.subline, href: path("/contact") },
     { id: "page-customize", title: d.cta.customizeFridge, detail: d.customize.hero.subline, href: path("/customize") },
     { id: "page-service", title: d.cta.requestService, detail: d.services.form.body, href: path("/services#request-service") },
-    { id: "page-warranty", title: d.footer.links.warranty, detail: d.services.items[5].summary, href: path("/services#warranty-services") },
+    { id: "page-warranty", title: d.footer.links.warranty, detail: d.services.items[1].body, href: path("/services#warranty-suppores") },
   ].map((entry) => ({
     ...entry,
     group: "pages" as const,

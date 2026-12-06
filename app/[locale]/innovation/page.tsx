@@ -1,29 +1,20 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { PageHero } from "@/components/sections/PageHero";
-import { Section, SectionHeading, Shell } from "@/components/ui/Section";
+import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
+import { Eyebrow, SectionHeading, Shell } from "@/components/ui/Section";
+import { FigureRow } from "@/components/ui/FigureRow";
 import { ButtonLink } from "@/components/ui/Button";
 import { Icon, type IconName } from "@/components/ui/Icon";
-import { PhotoBackdrop } from "@/components/ui/PhotoBackdrop";
-import { Reveal } from "@/components/motion/Reveal";
-import { TextReveal } from "@/components/motion/TextReveal";
-import { ImageReveal } from "@/components/motion/ImageReveal";
-import { GrowBar } from "@/components/motion/GrowBar";
-import { Glow } from "@/components/ui/Aurora";
 import { BreadcrumbJsonLd } from "@/components/seo/JsonLd";
-import { certifications, site } from "@/lib/data/site";
+import { site } from "@/lib/data/site";
 import { getDictionary } from "@/lib/i18n";
+import { ClimateMap } from "@/components/art/ClimateMap";
 import { localePath, type Locale } from "@/lib/i18n/config";
 
-const capabilityIcons: IconName[] = ["gauge", "cube", "temperature", "rotate", "bolt", "leaf"];
-const testIcons: IconName[] = ["temperature", "rotate", "bolt", "gauge", "snow", "box"];
-/* Brand wraps, shelving, electrics, glazing, hardware, controller — in item order. */
-const customisationIcons: IconName[] = ["sparkle", "layers", "bolt", "snow", "lock", "temperature"];
-const focusImages = ["/images/products-chillers.jpg", "/images/rnd-engineers.jpg", "/images/gallery-robotics.jpg"];
+/** One glyph per engineering capability, in dictionary order. */
+const capabilityIcons: IconName[] = ["cube", "layers", "snow", "bolt", "temperature", "wrench"];
 
-export async function generateMetadata(
-  props: PageProps<"/[locale]/innovation">,
-): Promise<Metadata> {
+export async function generateMetadata(props: PageProps<"/[locale]/innovation">): Promise<Metadata> {
   const { locale } = await props.params;
   const d = getDictionary(locale);
   return {
@@ -33,6 +24,11 @@ export async function generateMetadata(
   };
 }
 
+/**
+ * Research & Development, built from the client's R&D copy (amend R1). No
+ * customer brand names appear on this page; customer approvals are described
+ * generically. Photographs are stand-ins until the new shoot.
+ */
 export default async function InnovationPage(props: PageProps<"/[locale]/innovation">) {
   const { locale } = await props.params;
   const typedLocale = locale as Locale;
@@ -49,207 +45,233 @@ export default async function InnovationPage(props: PageProps<"/[locale]/innovat
         ]}
       />
 
-      <PageHero
-        image="/images/rnd-lab.jpg"
-        eyebrow={r.hero.eyebrow}
-        title={r.hero.headline}
-        subline={r.hero.subline}
-        crumbLabel={d.a11y.breadcrumb}
-        crumbs={[{ label: d.common.home, href: path("/") }, { label: d.nav.innovation }]}
-      />
-
-      {/* Overview */}
-      <Section aria-labelledby="overview-heading" className="overflow-hidden">
-        <Glow className="-start-32 top-10 h-96 w-96" />
-        <Shell className="grid gap-14 lg:grid-cols-2 lg:items-center">
-          <div className="relative order-last lg:order-first">
-            {/* The photograph wipes in and drifts, rather than popping. */}
-            <ImageReveal
-              variant="clip-side"
-              parallax={14}
-              className="relative aspect-[5/4] overflow-hidden rounded-3xl shadow-xl"
-            >
-              <Image src="/images/rnd-engineers.jpg" alt="" fill sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover" />
-            </ImageReveal>
-            <div className="glass-panel absolute -bottom-6 end-6 hidden rounded-2xl p-5 sm:block">
-              <p className="ltr-inline font-display text-2xl text-white">43°C · 65% RH</p>
-              <p className="mt-1 text-xs text-ink-muted">{r.overview.stats[0].label}</p>
+      {/* Hero */}
+      <section aria-labelledby="rnd-heading" className="under-header pb-12 lg:pb-16">
+        <Shell className="pt-8 lg:pt-12">
+          <Breadcrumbs
+            label={d.a11y.breadcrumb}
+            inverse
+            items={[{ label: d.common.home, href: path("/") }, { label: d.nav.innovation }]}
+          />
+          <div className="mt-8 grid gap-10 lg:grid-cols-[1.1fr_1fr] lg:items-center lg:gap-14">
+            <div>
+              <Eyebrow inverse>{r.hero.eyebrow}</Eyebrow>
+              <h1 id="rnd-heading" className="mt-4 text-4xl leading-[1.05] text-white md:text-5xl lg:text-6xl">
+                {r.hero.headline}
+              </h1>
+              <p className="mt-5 font-semibold text-glacier-300">{r.hero.tagline}</p>
+              <p className="mt-4 max-w-[56ch] text-lg text-ink-inverse-muted">{r.hero.subline}</p>
+            </div>
+            <div className="relative aspect-4/3 overflow-hidden rounded-3xl">
+              <Image src="/images/rnd-lab.jpg" alt="" fill priority sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover" />
             </div>
           </div>
-
-          <div>
-            <SectionHeading id="overview-heading" eyebrow={r.overview.eyebrow} title={r.overview.heading} />
-            {/* The claim lights up word by word with the scroll. */}
-            <TextReveal as="p" variant="scrub" className="mt-6 max-w-[58ch] text-ink-muted">
-              {r.overview.body}
-            </TextReveal>
-
-            <Reveal as="dl" stagger className="mt-10 grid grid-cols-2 gap-4">
-              {r.overview.stats.map((stat) => (
-                <div
-                  key={stat.label}
-                  className="glass-panel glass-hover flex flex-col-reverse rounded-2xl p-5"
-                >
-                  <dt className="mt-2 text-sm text-ink-muted">{stat.label}</dt>
-                  <dd className="ltr-inline font-display text-3xl text-white">{stat.value}</dd>
-                </div>
-              ))}
-            </Reveal>
-          </div>
         </Shell>
+      </section>
 
-      </Section>
+      {/* In-house R&D */}
+      <section aria-labelledby="inhouse-heading" className="py-12 lg:py-16">
+        <Shell>
+          <div className="grid gap-10 lg:grid-cols-2 lg:items-center lg:gap-14">
+            <div className="relative aspect-4/3 overflow-hidden rounded-3xl">
+              <Image src="/images/rnd-engineers.jpg" alt="" fill sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover" />
+            </div>
+            <div>
+              <SectionHeading id="inhouse-heading" eyebrow={r.inHouse.eyebrow} title={r.inHouse.heading} inverse animate={false} />
+              <p className="mt-5 text-ink-inverse-muted">{r.inHouse.body}</p>
+            </div>
+          </div>
+          <FigureRow items={r.inHouse.stats} className="mt-10" />
+        </Shell>
+      </section>
 
-      {/* Innovation approach */}
-      <Section ground="muted" aria-labelledby="approach-heading">
+      {/* Engineering capabilities */}
+      <section aria-labelledby="capabilities-heading" className="py-12 lg:py-16">
         <Shell>
           <SectionHeading
-            id="approach-heading"
-            eyebrow={r.approach.eyebrow}
-            title={r.approach.heading}
-            intro={r.approach.intro}
+            id="capabilities-heading"
+            eyebrow={r.capabilities.eyebrow}
+            title={r.capabilities.heading}
+            intro={r.capabilities.intro}
+            align="center"
+            inverse
+            animate={false}
+            className="mx-auto"
           />
-
-          {/* Five gates on a track that draws itself as the section arrives —
-              the line is the argument, so it earns the animation. */}
-          <Reveal as="ol" stagger className="relative mt-14 grid gap-6 md:grid-cols-5">
-            <span aria-hidden="true" className="absolute inset-x-[10%] top-7 hidden h-px bg-white/10 md:block" />
-            {/* aria-hidden on the wrapper: GrowBar is a `role="img"` data bar,
-                but here it is pure decoration with nothing to announce. */}
-            <span aria-hidden="true" className="absolute inset-x-[10%] top-7 hidden md:block">
-              <GrowBar
-                value={100}
-                label=""
-                className="h-px"
-                barClassName="bg-gradient-to-r from-glacier-400 via-steel to-steel-light"
-              />
-            </span>
-            {r.approach.steps.map((step, index) => (
-              <li key={step.title} className="group relative flex flex-col items-start md:items-center md:text-center">
-                <span className="tabular relative grid h-14 w-14 place-items-center rounded-2xl bg-navy-700 font-display text-lg font-bold text-glacier-300 shadow-md ring-8 ring-surface-muted transition-[transform,background-color,color] duration-300 ease-[var(--ease-spring)] group-hover:-translate-y-1 group-hover:bg-glacier-400 group-hover:text-navy-900">
-                  {String(index + 1).padStart(2, "0")}
+          <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {r.capabilities.items.map((item, index) => (
+              <li key={item.title} className="panel-dark panel-dark-hover flex flex-col gap-3 rounded-2xl p-6">
+                <span className="grid h-10 w-10 place-items-center rounded-xl bg-glacier-100 text-glacier-700">
+                  <Icon name={capabilityIcons[index] ?? "cube"} size={20} />
                 </span>
-                <h3 className="mt-5 text-lg">{step.title}</h3>
-                <p className="mt-2 text-sm text-ink-muted">{step.body}</p>
-              </li>
-            ))}
-          </Reveal>
-        </Shell>
-      </Section>
-
-      {/* Capability */}
-      <Section aria-labelledby="capability-heading">
-        <Shell>
-          <SectionHeading id="capability-heading" title={r.capability.heading} />
-          <Reveal as="ul" stagger className="mt-12 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-            {r.capability.items.map((item, index) => (
-              <li
-                key={item.title}
-                className="glass-panel glass-spot glass-hover group flex h-full flex-col gap-3 rounded-2xl p-7"
-              >
-                <span className="grid h-11 w-11 place-items-center rounded-xl bg-gradient-to-br from-glacier-400 to-steel text-white shadow-[0_8px_20px_-6px_rgb(44_186_226/0.6)] transition-transform duration-300 ease-[var(--ease-spring)] group-hover:rotate-6 group-hover:scale-105">
-                  <Icon name={capabilityIcons[index]} size={20} />
-                </span>
-                <h3 className="text-lg">{item.title}</h3>
+                <h3 className="font-display text-lg leading-snug font-bold">{item.title}</h3>
                 <p className="text-sm text-ink-muted">{item.body}</p>
               </li>
             ))}
-          </Reveal>
+          </ul>
         </Shell>
-      </Section>
+      </section>
 
-      {/* Testing and quality standards */}
-      <Section ground="deep" aria-labelledby="testing-heading">
-        <PhotoBackdrop src="/images/rnd-testing.jpg" />
-        <Shell className="grid gap-12 lg:grid-cols-[1fr_1.4fr] lg:items-start">
-          <div>
-            <SectionHeading
-              id="testing-heading"
-              eyebrow={r.testing.eyebrow}
-              title={r.testing.heading}
-              intro={r.testing.intro}
-              inverse
-            />
-            <p className="mt-8 text-sm font-medium text-white">{r.quality.heading}</p>
-            <p className="mt-2 max-w-[52ch] text-sm text-white/70">{r.quality.body}</p>
-            <ul className="mt-5 flex flex-wrap gap-2">
-              {certifications.map((cert) => (
-                <li key={cert.id} className="ltr-inline inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1.5 text-sm font-semibold text-white backdrop-blur-md">
-                  <Icon name="shield" size={16} className="text-glacier-300" />
-                  {cert.standard}
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <Reveal as="ul" stagger className="grid gap-4 sm:grid-cols-2">
-            {r.testing.items.map((item, index) => (
-              <li key={item.title} className="glass-dark rounded-2xl p-6">
-                <Icon name={testIcons[index]} size={24} className="text-glacier-300" />
-                <h3 className="mt-4 text-lg text-white">{item.title}</h3>
-                <p className="mt-2 text-sm text-white/70">{item.body}</p>
-              </li>
-            ))}
-          </Reveal>
-        </Shell>
-      </Section>
-
-      {/* Focus areas */}
-      <Section aria-labelledby="focus-heading">
+      {/* Refrigeration solutions */}
+      <section aria-labelledby="solutions-heading" className="py-12 lg:py-16">
         <Shell>
-          <SectionHeading id="focus-heading" eyebrow={r.focus.eyebrow} title={r.focus.heading} />
-          <Reveal as="ul" stagger className="mt-12 grid gap-6 md:grid-cols-3">
-            {r.focus.items.map((item, index) => (
-              <li
-                key={item.title}
-                className="group relative isolate flex min-h-[26rem] flex-col justify-end overflow-hidden rounded-3xl p-7 text-white"
-              >
-                <PhotoBackdrop
-                  src={focusImages[index]}
-                  tone="card"
-                  className="[&_img]:transition-transform [&_img]:duration-700 group-hover:[&_img]:scale-105"
-                />
-                <span className="tabular font-mono text-sm text-glacier-300">{String(index + 1).padStart(2, "0")}</span>
-                <h3 className="mt-2 text-2xl text-white">{item.title}</h3>
-                <p className="mt-3 text-sm text-white/80">{item.body}</p>
-              </li>
-            ))}
-          </Reveal>
-        </Shell>
-      </Section>
-
-      {/* Customisation */}
-      <Section ground="deep" aria-labelledby="customisation-heading">
-        <PhotoBackdrop src="/images/gallery-assembly.jpg" />
-        <div aria-hidden="true" className="bg-grid-inverse absolute inset-0 -z-10 opacity-60" />
-        <Shell className="relative grid gap-12 lg:grid-cols-[1fr_1.2fr] lg:items-center">
-          <div>
-            <SectionHeading
-              id="customisation-heading"
-              title={r.customisation.heading}
-              intro={r.customisation.intro}
-              inverse
-            />
-            <ButtonLink href={path("/customize")} size="lg" className="mt-8" icon="arrowRight">
-              {r.customisation.cta}
+          <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+            <SectionHeading id="solutions-heading" eyebrow={r.solutions.eyebrow} title={r.solutions.heading} intro={r.solutions.intro} inverse animate={false} />
+            <ButtonLink href={path("/products")} icon="arrowRight" className="shrink-0">
+              {r.solutions.cta}
             </ButtonLink>
           </div>
-
-          <Reveal as="ul" stagger className="grid gap-3 sm:grid-cols-2">
-            {r.customisation.items.map((item, index) => (
-              <li
-                key={item}
-                className="glass-dark group flex items-start gap-4 rounded-2xl p-5 text-sm transition-[transform,border-color] duration-300 ease-[var(--ease-out-soft)] hover:-translate-y-1 hover:border-glacier-300/50"
-              >
-                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-glacier-400 to-steel text-white shadow-[0_8px_20px_-6px_rgb(44_186_226/0.6)] transition-transform duration-300 group-hover:rotate-6">
-                  <Icon name={customisationIcons[index % customisationIcons.length]} size={20} />
-                </span>
-                <span className="text-white/90">{item}</span>
+          <ul className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {r.solutions.items.map((item) => (
+              <li key={item} className="panel-dark flex items-center gap-3 rounded-xl px-5 py-4 text-sm font-medium text-ink-strong">
+                <span aria-hidden="true" className="h-2 w-2 shrink-0 rounded-full bg-glacier-400" />
+                {item}
               </li>
             ))}
-          </Reveal>
+          </ul>
         </Shell>
-      </Section>
+      </section>
+
+      {/* Testing and validation */}
+      {/* On its own navy band, as in the mockup: heading and labs across the
+          top, then the photo beside the capabilities as a ruled list. */}
+      <section
+        aria-labelledby="testing-heading"
+        className="border-y border-white/10 bg-[linear-gradient(180deg,rgb(43_42_104/0.5),rgb(19_18_51/0.25))] py-14 lg:py-20"
+      >
+        <Shell>
+          <div className="grid gap-6 lg:grid-cols-2 lg:items-end lg:gap-14">
+            <SectionHeading id="testing-heading" eyebrow={r.testing.eyebrow} title={r.testing.heading} inverse animate={false} />
+            <div>
+              <p className="text-ink-inverse-muted lg:text-lg">{r.testing.body}</p>
+              <ul className="mt-5 flex flex-wrap gap-2">
+                {r.testing.labs.map((lab) => (
+                  <li key={lab} className="inline-flex items-center gap-2 rounded-full border border-white/25 px-4 py-2 text-sm text-white">
+                    <Icon name="pin" size={16} className="text-glacier-300" />
+                    {lab}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+
+          <div className="mt-10 grid gap-8 lg:mt-14 lg:grid-cols-2 lg:items-center lg:gap-14">
+            <div className="relative aspect-16/10 overflow-hidden rounded-3xl border border-white/10">
+              <Image src="/images/rnd-testing.jpg" alt="" fill sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover" />
+            </div>
+            <div>
+              <h3 className="font-display text-xl text-white">{r.testing.listHeading}</h3>
+              <ul className="mt-4 grid sm:grid-cols-2 sm:gap-x-8">
+                {r.testing.items.map((item) => (
+                  <li key={item} className="flex items-start gap-3 border-t border-white/15 py-4 text-white/90">
+                    <span className="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-glacier-400/15 text-glacier-300">
+                      <Icon name="check" size={16} />
+                    </span>
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </Shell>
+      </section>
+
+      {/* Standards and recognition */}
+      <section aria-labelledby="recognition-heading" className="py-12 lg:py-16">
+        <Shell>
+          <SectionHeading
+            id="recognition-heading"
+            eyebrow={r.recognition.eyebrow}
+            title={r.recognition.heading}
+            intro={r.recognition.intro}
+            align="center"
+            inverse
+            animate={false}
+            className="mx-auto"
+          />
+          <ul className="mt-10 grid gap-4 md:grid-cols-3">
+            {r.recognition.items.map((item, index) => (
+              <li key={item.title} className="panel-dark flex flex-col gap-2 rounded-2xl p-6">
+                <span className="grid h-10 w-10 place-items-center rounded-xl bg-glacier-100 text-glacier-700">
+                  <Icon name={index === 2 ? "star" : "shield"} size={20} />
+                </span>
+                <h3 className="mt-2 font-display text-lg font-bold">{item.title}</h3>
+                <p className="text-sm text-ink-muted">{item.body}</p>
+              </li>
+            ))}
+          </ul>
+          <p className="mx-auto mt-8 max-w-[70ch] text-center text-ink-inverse-muted">{r.recognition.outro}</p>
+        </Shell>
+      </section>
+
+      {/* Global climates */}
+      <section aria-labelledby="climates-heading" className="py-12 lg:py-16">
+        <Shell className="grid gap-10 lg:grid-cols-2 lg:items-center lg:gap-14">
+          <div>
+            <SectionHeading id="climates-heading" eyebrow={r.climates.eyebrow} title={r.climates.heading} inverse animate={false} />
+            {r.climates.paragraphs.map((paragraph) => (
+              <p key={paragraph.slice(0, 24)} className="mt-5 text-ink-inverse-muted">
+                {paragraph}
+              </p>
+            ))}
+          </div>
+          <div className="panel-dark rounded-3xl p-7">
+            <p className="text-2xs font-semibold uppercase tracking-[0.18em] text-ink-muted">{r.climates.cardLabel}</p>
+            <div aria-hidden="true" className="mt-5 h-2.5 rounded-full bg-[linear-gradient(90deg,#2cbae2,#23225b_55%,#e0603a)] rtl:bg-[linear-gradient(270deg,#2cbae2,#23225b_55%,#e0603a)]" />
+            <div className="mt-4 flex justify-between gap-6">
+              <div>
+                <p className="font-display text-2xl font-bold text-glacier-600">{r.climates.cold.value}</p>
+                <p className="text-sm text-ink-muted">{r.climates.cold.label}</p>
+              </div>
+              <div className="text-end">
+                <p className="ltr-inline font-display text-2xl font-bold" style={{ color: "#f0845c" }}>{r.climates.hot.value}</p>
+                <p className="text-sm text-ink-muted">{r.climates.hot.label}</p>
+              </div>
+            </div>
+            <div className="mt-6 rounded-2xl border border-white/10 bg-white/[0.03] p-4">
+              <ClimateMap className="block aspect-[56/30] w-full" />
+            </div>
+          </div>
+        </Shell>
+      </section>
+
+      {/* What we are building next */}
+      <section aria-labelledby="future-heading" className="py-12 lg:py-16">
+        <Shell>
+          <SectionHeading id="future-heading" eyebrow={r.future.eyebrow} title={r.future.heading} intro={r.future.intro} inverse animate={false} />
+          <ol className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-5">
+            {r.future.items.map((item, index) => (
+              <li key={item} className="border-t-2 border-glacier-400 pt-4">
+                <span className="tabular text-sm font-semibold text-glacier-300">{String(index + 1).padStart(2, "0")}</span>
+                <p className="mt-2 text-white">{item}</p>
+              </li>
+            ))}
+          </ol>
+        </Shell>
+      </section>
+
+      {/* Closing */}
+      <section aria-labelledby="rnd-closing-heading" className="pb-16 pt-4 lg:pb-20">
+        <Shell>
+          <div className="flex flex-col gap-8 rounded-3xl border border-white/15 bg-[linear-gradient(135deg,#2b2a68,#131233)] p-8 lg:flex-row lg:items-center lg:justify-between lg:p-12">
+            <div>
+              <Eyebrow inverse>{r.closing.eyebrow}</Eyebrow>
+              <h2 id="rnd-closing-heading" className="mt-4 max-w-[24ch] text-3xl text-white md:text-4xl">
+                {r.closing.heading}
+              </h2>
+              <p className="mt-3 max-w-[58ch] text-white/75">{r.closing.body}</p>
+            </div>
+            <div className="flex shrink-0 flex-wrap gap-3">
+              <ButtonLink href={path("/sustainability")} icon="arrowRight">
+                {r.closing.primary}
+              </ButtonLink>
+              <ButtonLink href={path("/business-excellence")} variant="inverse">
+                {r.closing.secondary}
+              </ButtonLink>
+            </div>
+          </div>
+        </Shell>
+      </section>
     </>
   );
 }

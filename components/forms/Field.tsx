@@ -23,7 +23,7 @@ const controlClass =
 
 function fieldState(error?: string) {
   return error
-    ? "border-danger bg-[#fdf6f6]"
+    ? "border-danger bg-[rgb(220_38_38/0.08)]"
     : "border-hairline-strong hover:border-cool";
 }
 
@@ -224,8 +224,8 @@ export function FileField({
         }
         className={cn(
           "w-full rounded-lg border border-dashed bg-white p-4 text-sm text-ink-muted",
-          "file:me-4 file:rounded-md file:border-0 file:bg-navy-700 file:px-4 file:py-2.5",
-          "file:text-sm file:font-medium file:text-white hover:file:bg-navy-600",
+          "file:me-4 file:rounded-full file:border-0 file:bg-glacier-400 file:px-5 file:py-2.5",
+          "file:text-sm file:font-semibold file:text-navy-950 hover:file:bg-glacier-300",
           props.error ? "border-danger" : "border-hairline-strong",
         )}
       />
@@ -249,7 +249,9 @@ export function CheckboxField({
 
   return (
     <div className="flex flex-col gap-1.5">
-      <div className="flex items-start gap-3">
+      {/* The same box as the product filters: the native checkbox renders
+          as a grey block on the dark theme, so it is hidden and drawn. */}
+      <label htmlFor={id} className="flex cursor-pointer items-start gap-3">
         <input
           id={id}
           name={name}
@@ -257,15 +259,21 @@ export function CheckboxField({
           defaultChecked={defaultChecked}
           aria-invalid={error ? true : undefined}
           aria-describedby={error ? errorId : undefined}
-          className={cn(
-            "mt-0.5 h-6 w-6 shrink-0 rounded border-2 accent-glacier-500",
-            error ? "border-danger" : "border-hairline-strong",
-          )}
+          className="peer sr-only"
         />
-        <label htmlFor={id} className="text-sm text-ink">
-          {label}
-        </label>
-      </div>
+        <span
+          aria-hidden="true"
+          className={cn(
+            "mt-px grid h-5 w-5 shrink-0 place-items-center rounded-md border transition-colors",
+            "text-transparent peer-checked:border-glacier-400 peer-checked:bg-glacier-400 peer-checked:text-navy-950",
+            "peer-focus-visible:outline-3 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-glacier-500",
+            error ? "border-danger" : "border-hairline-strong hover:border-glacier-400",
+          )}
+        >
+          <Icon name="check" size={16} />
+        </span>
+        <span className="text-sm text-ink">{label}</span>
+      </label>
       {error ? (
         <p id={errorId} className="flex items-start gap-1.5 ps-8 text-sm text-danger">
           <Icon name="alert" size={16} className="mt-0.5" />

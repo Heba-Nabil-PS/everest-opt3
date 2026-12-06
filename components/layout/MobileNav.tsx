@@ -32,6 +32,19 @@ export function MobileNav({ open, onClose, locale, dictionary: d, categories }: 
   const closeRef = useRef<HTMLButtonElement>(null);
   const pathname = usePathname();
   const path = (p: string) => localePath(locale, p);
+  /* The current page, or a page under it (a model under /products). */
+  const isActive = (href: string) => {
+    const target = path(href);
+    return pathname === target || pathname.startsWith(`${target}/`);
+  };
+  /* Classes for a link inside an open group: highlighted when current. */
+  const subLink = (active: boolean) =>
+    cn(
+      "flex min-h-14 items-center justify-between gap-4 rounded-2xl border px-4 font-display text-lg font-bold no-underline transition-colors",
+      active
+        ? "border-glacier-400/70 bg-glacier-400/15 text-glacier-300"
+        : "border-white/10 bg-white/[0.04] text-white hover:border-white/25",
+    );
 
   useEffect(() => {
     if (!open) return;
@@ -92,7 +105,7 @@ export function MobileNav({ open, onClose, locale, dictionary: d, categories }: 
   ] as const;
 
   const bigLink =
-    "group flex min-h-14 items-center justify-between gap-4 border-b border-white/10 py-3 font-display text-3xl font-bold text-white no-underline sm:text-4xl";
+    "group flex min-h-13 items-center justify-between gap-4 border-b border-white/10 py-2.5 font-display text-2xl font-bold text-white no-underline sm:text-3xl";
 
   return (
     <div
@@ -149,11 +162,20 @@ export function MobileNav({ open, onClose, locale, dictionary: d, categories }: 
         >
           <ul className="flex flex-col">
             <li {...rise(0)}>
-              <details className="group">
-                <summary className={cn(bigLink, "cursor-pointer list-none [&::-webkit-details-marker]:hidden")}>
+              <details
+                className="group"
+                open={leadItem?.menu?.some((sub) => isActive(sub.href)) || undefined}
+              >
+                <summary
+                  className={cn(
+                    bigLink,
+                    "cursor-pointer list-none [&::-webkit-details-marker]:hidden",
+                    leadItem?.menu?.some((sub) => isActive(sub.href)) && "text-glacier-300",
+                  )}
+                >
                   {leadItem ? d.nav[leadItem.key] : d.nav.products}
-                  <span className="grid h-10 w-10 place-items-center rounded-full border border-white/20 transition-transform duration-300 group-open:rotate-45">
-                    <Icon name="plus" size={20} />
+                  <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-white/20 text-white/80 transition-[background-color,border-color,color] duration-300 group-open:border-glacier-400 group-open:bg-glacier-400/15 group-open:text-glacier-300">
+                    <Icon name="chevronDown" size={16} className="transition-transform duration-300 group-open:rotate-180" />
                   </span>
                 </summary>
 
@@ -166,7 +188,8 @@ export function MobileNav({ open, onClose, locale, dictionary: d, categories }: 
                         <Link
                           href={path(sub.href)}
                           onClick={onClose}
-                          className="flex min-h-14 items-center justify-between gap-4 rounded-2xl border border-white/10 bg-white/[0.04] px-4 font-display text-xl font-bold text-white no-underline"
+                          aria-current={isActive(sub.href) ? "page" : undefined}
+                          className={subLink(isActive(sub.href))}
                         >
                           {d.nav[sub.key]}
                           <Icon name="arrowRight" size={20} className="text-glacier-300 rtl:-scale-x-100" />
@@ -181,7 +204,7 @@ export function MobileNav({ open, onClose, locale, dictionary: d, categories }: 
                       <Link
                         href={path(`/products/${category.slug}`)}
                         onClick={onClose}
-                        className="flex min-h-11 items-center justify-between font-display text-xl font-bold text-white no-underline"
+                        className="flex min-h-11 items-center justify-between font-display text-lg font-bold text-white no-underline"
                       >
                         {category.name[locale]}
                         <Icon name="arrowRight" size={20} className="text-glacier-300 rtl:-scale-x-100" />
@@ -217,7 +240,43 @@ export function MobileNav({ open, onClose, locale, dictionary: d, categories }: 
             </li>
 
             {primary.map((item, index) => {
-              const active = pathname.startsWith(path(item.href));
+              const active = isActive(item.href);
+              if (item.menu) {
+                const groupActive = item.menu.some((sub) => isActive(sub.href));
+                return (
+                  <li key={item.key} {...rise(index + 1)}>
+                    <details className="group" open={groupActive || undefined}>
+                      <summary
+                        className={cn(
+                          bigLink,
+                          "cursor-pointer list-none [&::-webkit-details-marker]:hidden",
+                          groupActive && "text-glacier-300",
+                        )}
+                      >
+                        {d.nav[item.key]}
+                        <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-white/20 text-white/80 transition-[background-color,border-color,color] duration-300 group-open:border-glacier-400 group-open:bg-glacier-400/15 group-open:text-glacier-300">
+                          <Icon name="chevronDown" size={16} className="transition-transform duration-300 group-open:rotate-180" />
+                        </span>
+                      </summary>
+                      <ul className="flex flex-col gap-2 py-4">
+                        {item.menu.map((sub) => (
+                          <li key={sub.key}>
+                            <Link
+                              href={path(sub.href)}
+                              onClick={onClose}
+                              aria-current={isActive(sub.href) ? "page" : undefined}
+                              className={subLink(isActive(sub.href))}
+                            >
+                              {d.nav[sub.key]}
+                              <Icon name="arrowRight" size={20} className="text-glacier-300 rtl:-scale-x-100" />
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
+                    </details>
+                  </li>
+                );
+              }
               return (
                 <li key={item.key} {...rise(index + 1)}>
                   <Link
@@ -240,13 +299,17 @@ export function MobileNav({ open, onClose, locale, dictionary: d, categories }: 
             })}
           </ul>
 
-          <ul {...rise(primary.length + 1)} className={cn(rise(primary.length + 1).className, "mt-8 grid grid-cols-2 gap-x-6")}>
+          <ul {...rise(primary.length + 1)} className={cn(rise(primary.length + 1).className, "mt-6 flex flex-col")}>
             {secondary.map(([href, label]) => (
               <li key={href}>
                 <Link
                   href={path(href)}
                   onClick={onClose}
-                  className="link-underline inline-flex min-h-11 items-center text-sm text-white/75 transition-colors hover:text-white"
+                  aria-current={isActive(href) ? "page" : undefined}
+                  className={cn(
+                    "link-underline inline-flex min-h-11 items-center text-sm transition-colors",
+                    isActive(href) ? "font-semibold text-glacier-300" : "text-white/75 hover:text-white",
+                  )}
                 >
                   {label}
                 </Link>

@@ -20,13 +20,13 @@ export const news: NewsArticle[] = [
       en: [
         "Varun Beverages Limited (VBL), an Indian multinational and one of the largest bottlers of PepsiCo beverages in the world outside the United States, is acquiring a 50% stake in Everest Industrial Lanka.",
         "The partnership places Everest cold-merchandising manufacturing directly inside one of the world's largest beverage supply chains, and extends to a mega factory partnership in India serving South Asia's fastest-growing beverage market.",
-        "It forms part of a wider expansion of the Everest manufacturing footprint, which now spans the UAE, Egypt, Saudi Arabia, Sri Lanka and India, with an Egypt mega plant being expanded to more than 1,000 units a day and plans to re-operate the Damascus plant in Syria.",
+        "It forms part of a wider expansion of the Everest manufacturing footprint, which now spans the UAE, Egypt, Saudi Arabia, Sri Lanka and India, with an Egypt mega plant being expanded to more than 1,000 units a day.",
         "The transaction was reported by The Economic Times (India).",
       ],
       ar: [
         "تستحوذ شركة فارون للمشروبات المحدودة (VBL)، الشركة الهندية متعددة الجنسيات وإحدى أكبر شركات تعبئة مشروبات بيبسيكو في العالم خارج الولايات المتحدة، على حصة 50% في إيفرست الصناعية لانكا.",
         "تضع هذه الشراكة تصنيع معدّات العرض المبرّد من إيفرست مباشرةً داخل إحدى أكبر سلاسل توريد المشروبات في العالم، وتمتدّ إلى شراكة لإنشاء مصنع ضخم في الهند يخدم أسرع أسواق المشروبات نمواً في جنوب آسيا.",
-        "وتأتي ضمن توسّع أوسع للبصمة التصنيعية لإيفرست التي تشمل اليوم الإمارات ومصر والسعودية وسريلانكا والهند، مع توسعة المصنع الضخم في مصر لإنتاج أكثر من 1,000 وحدة يومياً، وخطط لإعادة تشغيل مصنع دمشق في سوريا.",
+        "وتأتي ضمن توسّع أوسع للبصمة التصنيعية لإيفرست التي تشمل اليوم الإمارات ومصر والسعودية وسريلانكا والهند، مع توسعة المصنع الضخم في مصر لإنتاج أكثر من 1,000 وحدة يومياً.",
         "وقد نشرت صحيفة ذي إيكونوميك تايمز (الهند) خبر الصفقة.",
       ],
     },
@@ -176,6 +176,43 @@ export const news: NewsArticle[] = [
 export const newsBySlug = new Map(news.map((n) => [n.slug, n]));
 
 export const newsTopics = ["product", "certification", "market", "sustainability"] as const;
+
+/**
+ * The 45th-anniversary film shown in Latest News on the homepage (client
+ * mockup, Homepage > Latest News). The film has not been delivered yet, so
+ * `src` points at a placeholder clip: replace it with the real file (e.g.
+ * /videos/everest-45-years.mp4) and the card, its duration and playback
+ * update on their own. Add `poster` if the client sends a cover image, and
+ * `tracks` for subtitles (e.g. /videos/everest-45-years.en.vtt).
+ *
+ * The same film also plays on About (the story band) and Global Presence
+ * (beside the plant timeline), so this one entry updates all three.
+ */
+export const anniversaryFilm: {
+  src: string;
+  poster?: string;
+  years: string;
+  title: { en: string; ar: string };
+  cover: { en: string; ar: string };
+  tracks?: { src: string; srclang: "en" | "ar"; label: string }[];
+} = {
+  src: "/images/about-video.mp4",
+  years: "1981 – 2026",
+  title: {
+    en: "Beyond 45 Years of Excellence: the Everest story",
+    ar: "أكثر من 45 عاماً من التميّز: قصة إيفرست",
+  },
+  cover: {
+    en: "Beyond 45 Years of Excellence",
+    ar: "أكثر من 45 عاماً من التميّز",
+  },
+};
+
+/** The film with its copy resolved for one locale. */
+export function filmFor(locale: "en" | "ar") {
+  const { title, cover, ...rest } = anniversaryFilm;
+  return { ...rest, title: title[locale], cover: cover[locale] };
+}
 
 export function latestNews(limit = 3) {
   return [...news]

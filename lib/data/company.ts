@@ -20,7 +20,7 @@ export const directors: Person[] = [
   {
     id: "director-chairman",
     name: { en: "Mr. Haytham Duwaji", ar: "السيد هيثم دويجي" },
-    role: { en: "Founder & Chairman of the Board", ar: "المؤسس ورئيس مجلس الإدارة" },
+    role: { en: "Founder & Chairman", ar: "المؤسس ورئيس مجلس الإدارة" },
     bio: {
       en: "Founded Everest Industrial Group in 1981 and has led its growth from a single Sharjah plant into a manufacturer with factories across Asia, the Middle East and Africa, supplying 86 countries.",
       ar: "أسّس مجموعة إيفرست الصناعية عام 1981 وقاد نموّها من مصنع واحد في الشارقة إلى شركة تصنيع تمتلك مصانع عبر آسيا والشرق الأوسط وأفريقيا وتورّد إلى 86 دولة.",

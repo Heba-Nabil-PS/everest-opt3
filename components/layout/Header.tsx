@@ -118,14 +118,20 @@ export function Header({ locale, dictionary: d, categories, searchEntries }: Hea
   /* --- Sliding indicator under the main navigation ------------------------ */
   const moveIndicator = useCallback((target: HTMLElement | null) => {
     const indicator = indicatorRef.current;
-    if (!indicator) return;
+    const nav = navRef.current;
+    if (!indicator || !nav) return;
     if (!target) {
       indicator.style.opacity = "0";
       return;
     }
+    /* Measured against the nav itself: a dropdown's button sits inside its own
+       positioned wrapper, so offsetLeft would be relative to that wrapper and
+       put the bar under the wrong item. */
     const inset = 12;
+    const left = target.getBoundingClientRect().left - nav.getBoundingClientRect().left;
     indicator.style.opacity = "1";
-    indicator.style.transform = `translateX(${target.offsetLeft + inset}px) scaleX(${Math.max(target.offsetWidth - inset * 2, 0)})`;
+    indicator.style.width = `${Math.max(target.offsetWidth - inset * 2, 0)}px`;
+    indicator.style.transform = `translateX(${left + inset}px)`;
   }, []);
 
   const activeItem = useCallback(
@@ -168,7 +174,9 @@ export function Header({ locale, dictionary: d, categories, searchEntries }: Hea
   const navItemClass = (active: boolean) =>
     cn(
       "relative inline-flex min-h-11 items-center gap-1.5 whitespace-nowrap rounded-lg px-3 text-sm font-medium no-underline transition-colors duration-200",
-      active ? "text-[var(--hdr-accent)]" : "text-[var(--hdr-fg)] hover:text-[var(--hdr-fg-strong)]",
+      active
+        ? "bg-white/[0.07] text-[var(--hdr-accent)]"
+        : "text-[var(--hdr-fg)] hover:bg-white/[0.04] hover:text-[var(--hdr-fg-strong)]",
     );
 
   return (
@@ -314,13 +322,20 @@ export function Header({ locale, dictionary: d, categories, searchEntries }: Hea
                             onClick={() => setDropKey(null)}
                             aria-current={isActive(sub.href) ? "page" : undefined}
                             className={cn(
-                              "flex min-h-11 items-center justify-between gap-3 rounded-lg px-3 text-sm font-medium no-underline transition-colors",
+                              "flex min-h-11 items-center justify-between gap-3 rounded-lg px-3 py-2 text-sm font-medium no-underline transition-colors",
                               isActive(sub.href)
                                 ? "bg-glacier-400/10 text-glacier-600"
                                 : "text-ink hover:bg-surface-sunken hover:text-ink-strong",
                             )}
                           >
-                            {d.nav[sub.key]}
+                            <span className="flex flex-col gap-0.5">
+                              {d.nav[sub.key]}
+                              {sub.key in d.navHints ? (
+                                <span className="max-w-[34ch] text-xs font-normal text-ink-muted">
+                                  {d.navHints[sub.key as keyof typeof d.navHints]}
+                                </span>
+                              ) : null}
+                            </span>
                             <Icon
                               name="arrowRight"
                               size={16}
@@ -370,11 +385,11 @@ export function Header({ locale, dictionary: d, categories, searchEntries }: Hea
                 ),
               )}
 
-              {/* One 1px bar, positioned and stretched with transform only. */}
+              {/* One bar that slides to the current (or hovered) item. */}
               <span
                 ref={indicatorRef}
                 aria-hidden="true"
-                className="pointer-events-none absolute bottom-1 left-0 h-0.5 w-px origin-left rounded-full bg-glacier-400 opacity-0 transition-[transform,opacity] duration-500 ease-[var(--ease-smooth)]"
+                className="pointer-events-none absolute bottom-0.5 left-0 h-0.5 w-0 rounded-full bg-glacier-400 opacity-0 shadow-[0_0_10px_rgb(44_186_226/0.75)] transition-[transform,width,opacity] duration-500 ease-[var(--ease-smooth)]"
               />
             </nav>
 

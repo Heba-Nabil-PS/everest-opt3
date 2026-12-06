@@ -73,13 +73,13 @@ export const categories: ProductCategory[] = [
       { en: "R290 and EMMD control across the range", ar: "غاز R290 وتحكّم EMMD عبر المجموعة" },
     ],
     subcategories: [
-      { slug: "can-cooler", name: { en: "Can Cooler", ar: "ثلاجة العلب" } },
-      { slug: "countertop", name: { en: "Countertop", ar: "الكاونتر" } },
-      { slug: "double-door", name: { en: "Double Door", ar: "بابان" } },
-      { slug: "open-type", name: { en: "Open Type", ar: "النوع المفتوح" } },
-      { slug: "quad-door", name: { en: "Quad Door", ar: "أربعة أبواب" } },
       { slug: "single-door", name: { en: "Single Door", ar: "باب واحد" } },
+      { slug: "double-door", name: { en: "Double Door", ar: "بابان" } },
       { slug: "triple-door", name: { en: "Triple Door", ar: "ثلاثة أبواب" } },
+      { slug: "quad-door", name: { en: "Quad Door", ar: "أربعة أبواب" } },
+      { slug: "countertop", name: { en: "Countertop", ar: "الكاونتر" } },
+      { slug: "can-cooler", name: { en: "Can Cooler", ar: "ثلاجة العلب" } },
+      { slug: "open-type", name: { en: "Open Type", ar: "النوع المفتوح" } },
     ],
     image: "/images/products-chillers.jpg",
     art: "upright",
@@ -1553,10 +1553,22 @@ const photos: Record<string, string[]> = {
   "eft-100-countertop-freezer": ["ev02ic"],
 };
 
-export const products: Product[] = models.map((model) => ({
-  ...model,
-  images: (photos[model.slug] ?? []).map((name) => `/images/products/${name}.webp`),
-}));
+/**
+ * Everest-branded lead image (client mockup, product cards and detail page):
+ * a single-door cooler in the Everest wrap, cut out of the mockup. It leads
+ * the single-door models until branded shots of every model arrive; their
+ * white photos follow in the gallery. Set to null to show the white photos
+ * first again.
+ */
+export const BRANDED_LEAD: string | null = "/images/products/everest-branded-single-door.webp";
+
+export const products: Product[] = models.map((model) => {
+  const shots = (photos[model.slug] ?? []).map((name) => `/images/products/${name}.webp`);
+  return {
+    ...model,
+    images: BRANDED_LEAD && model.subcategory === "single-door" ? [BRANDED_LEAD, ...shots] : shots,
+  };
+});
 
 /* -------------------------------------------------------------------------
  * Lookups

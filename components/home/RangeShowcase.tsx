@@ -68,15 +68,20 @@ export function RangeShowcase({
                       className="absolute inset-x-0 top-0 h-px origin-left scale-x-0 bg-gradient-to-r from-transparent via-glacier-300 to-transparent transition-transform duration-700 ease-[var(--ease-smooth)] group-hover:scale-x-100 rtl:origin-right"
                     />
 
+                    {/* A dark wash behind the count, so it reads on any photo. */}
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-x-0 top-0 h-44 bg-gradient-to-b from-navy-950/85 via-navy-950/45 to-transparent"
+                    />
                     {/* The model count, large and outlined in the corner. */}
                     <span className="absolute end-6 top-5 flex flex-col items-end text-end">
                       <span
                         aria-hidden="true"
-                        className="tabular font-display text-7xl leading-none text-transparent transition-colors duration-700 [-webkit-text-stroke:1px_rgb(255_255_255/0.45)] group-hover:[-webkit-text-stroke:1px_rgb(116_215_242/0.9)] lg:text-8xl"
+                        className="tabular font-display text-7xl leading-none text-transparent transition-colors duration-700 [-webkit-text-stroke:1px_rgb(255_255_255/0.75)] group-hover:[-webkit-text-stroke:1px_rgb(116_215_242/0.9)] lg:text-8xl"
                       >
                         {models}
                       </span>
-                      <span className="mt-1 text-2xs font-semibold uppercase tracking-[0.18em] text-white/75">
+                      <span className="mt-1 text-2xs font-semibold uppercase tracking-[0.18em] text-white [text-shadow:0_1px_8px_rgb(0_0_0/0.6)]">
                         <span className="sr-only">{models} </span>
                         {c.modelsLabel} · <span className="tabular">{category.subcategories.length}</span> {c.formatsLabel}
                       </span>

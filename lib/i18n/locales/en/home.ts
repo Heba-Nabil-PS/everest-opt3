@@ -20,13 +20,38 @@ export const home = {
       play: "Play slideshow",
       pause: "Pause slideshow",
       goTo: "Go to slide {n}: {title}",
-      /* One-line descriptions for the hero slides. */
-      bodies: {
-        brand: "Four million coolers, 86 countries, six factories — built for brands that cannot afford a warm shelf.",
-        ranges: "Chillers and freezers built to one engineering standard and backed by one after-sales network.",
-        technology: "EMMD runs the compressor only as hard as the cabinet needs — up to 20% less energy.",
-        sustainability: "ISO 9001, 14001, 45001 and an ISO 17025 accredited laboratory — certified since 1994.",
-        presence: "86 countries supplied from factories across the Middle East, Africa and Asia.",
+      /* The five slides, in order (client amends, Nov 2026). */
+      slides: {
+        brand: {
+          tab: "Discover Everest",
+          title: "Cooling the world's leading brands since 1981.",
+          body: "Over 45 years of engineering excellence, backed by a global manufacturing and service network.",
+          cta: "",
+        },
+        ranges: {
+          tab: "Product range",
+          title: "Our Products",
+          body: "Put your brand in the spotlight with Everest, where quality, service and innovation come standard in every cooler.",
+          cta: "View Products",
+        },
+        technology: {
+          tab: "R&D & Innovation",
+          title: "Engineering what's next",
+          body: "Innovation drives everything we build. Our in-house R&D team keeps developing smarter, more efficient coolers, so our partners stay ahead of the market.",
+          cta: "Discover Our R&D",
+        },
+        sustainability: {
+          tab: "Sustainability",
+          title: "Our Commitment to Sustainability",
+          body: "Responsible by design, from energy-efficient coolers to responsible manufacturing, sustainability is built into everything we make.",
+          cta: "Our Sustainability Commitments",
+        },
+        presence: {
+          tab: "Global presence",
+          title: "Led by global experience",
+          body: "Committed to excellence in every market we serve, we deliver reliable, innovative cooling solutions to partners around the world.",
+          cta: "Explore Global Presence",
+        },
       },
     },
   },
@@ -36,12 +61,12 @@ export const home = {
     intro:
       "Every number below is audited, current and reproducible on request. Certificates are available in the resources library.",
     stats: [
-      { value: 45, suffix: "", label: "Years in commercial refrigeration", detail: "Continuous manufacturing since 1981" },
-      { value: 5, suffix: "", label: "Manufacturing countries", detail: "UAE, Egypt, Saudi Arabia, Sri Lanka and India" },
-      { value: 1800, suffix: "+", label: "People employed", detail: "Across every plant and office" },
-      { value: 86, suffix: "+", label: "Export markets", detail: "Direct supply and distributor network" },
-      { value: 4, suffix: "M+", label: "Coolers in the field", detail: "Across beverage, dairy and retail" },
-      { value: 600, suffix: "k+", label: "Units of annual capacity", detail: "Combined across every plant" },
+      { value: 45, suffix: "+", label: "Years of industry experience", detail: "" },
+      { value: 5, suffix: "", label: "Manufacturing countries", detail: "India, Sri Lanka, Egypt, UAE, KSA" },
+      { value: 1800, suffix: "+", label: "People employed", detail: "" },
+      { value: 86, suffix: "+", label: "Export markets", detail: "" },
+      { value: 4, suffix: "M+", label: "Coolers in the field", detail: "" },
+      { value: 800, suffix: "k+", label: "Units of annual capacity", detail: "" },
     ],
     certificationsLabel: "Independently certified",
   },
@@ -67,36 +92,32 @@ export const home = {
 
   pillars: {
     eyebrow: "Why Everest",
-    heading: "Why procurement teams keep renewing",
-    intro:
-      "Four reasons the same beverage groups have re-tendered to Everest for four decades.",
+    heading: "Why brands choose Everest",
     items: [
       {
-        title: "Global manufacturing leadership",
-        body: "Factories in the UAE, Egypt, Saudi Arabia, Sri Lanka and India, 600,000+ units of annual capacity, and the scale to absorb a national rollout without splitting your order across suppliers.",
-        metric: "86+ export markets",
-        links: [
-          { label: "About Us", href: "/about" },
-          { label: "Global Presence", href: "/global-presence" },
-        ],
+        title: "Over four decades of trust",
+        body: "Since 1981, we have built lasting partnerships on integrity, quality and reliability. Discover the people, values and mission behind our name.",
+        link: { label: "About Us", href: "/about" },
       },
       {
-        title: "Trust and engineering",
-        body: "ISO 9001 certified since 1994, with in-house R&D, climate chambers and endurance testing. Every unit is tested and traceable to its production batch.",
-        metric: "ISO 9001 · In-house R&D and test labs",
-        links: [{ label: "R&D & Innovation", href: "/innovation" }],
+        title: "Global presence and experience",
+        body: "Factories across the Middle East, Africa and Asia, built to deliver your rollout at any scale. Discover our global footprint and see where our expertise and innovation come to life.",
+        link: { label: "Global Presence", href: "/global-presence" },
       },
       {
-        title: "Sustainability and responsibility",
-        body: "Integrated environmental and occupational health and safety systems, monitored and evaluated continuously, with fair labour and business practice across our supply chain.",
-        metric: "ISO 14001 · ISO 45001",
-        links: [{ label: "Sustainability", href: "/sustainability" }],
+        title: "Intelligent engineering and innovation",
+        body: "Our in-house R&D team develops smarter, more efficient coolers, from connected technology to energy-saving design. Discover how we innovate.",
+        link: { label: "R&D & Innovation", href: "/innovation" },
       },
       {
-        title: "Everest CoolCare",
-        body: "Our after-sales service: maintenance, mobile service vans, refurbishment and annual maintenance contracts that keep every cabinet running.",
-        metric: "After-sales service",
-        links: [{ label: "Everest CoolCare", href: "/services" }],
+        title: "Sustainability initiatives",
+        body: "For a better tomorrow, Everest is committed to sustainable design, responsible manufacturing and energy-efficient cooling that reduces our impact on the planet. Discover our sustainability commitments.",
+        link: { label: "Sustainability", href: "/sustainability" },
+      },
+      {
+        title: "Everest After-Sales",
+        body: "A complete end-to-end retail solution, with expert maintenance, mobile service vans, refurbishment and annual maintenance contracts that keep every cabinet running. Discover Everest CoolCare.",
+        link: { label: "Everest CoolCare", href: "/services" },
       },
     ],
   },
@@ -204,9 +225,9 @@ export const home = {
   },
 
   discover: {
-    eyebrow: "At a glance",
+    eyebrow: "Everest at a glance.",
     heading: "Discover Everest",
-    body: "Numbers tell our story: four decades of manufacturing, factories across three continents, and a team of more than 1,800 people in engineering, design, development and testing.",
+    body: "For over four decades, Everest has partnered with leading beverage and FMCG brands to design, build and support commercial coolers and freezers that perform in the toughest conditions, from factories across the Middle East, Africa and Asia to customers worldwide.",
     stats: [
       { value: 1800, suffix: "+", label: "People employed" },
       { value: 600, suffix: "K+", label: "Units produced a year" },
@@ -217,9 +238,15 @@ export const home = {
   },
 
   news: {
-    eyebrow: "News & updates",
-    heading: "What is happening on the factory floor",
+    eyebrow: "News",
+    heading: "Latest News",
+    more: "More",
+    page: "News page {n}",
+    pages: "News pages",
     cta: "View all news",
+    brand: "Everest Industrial",
+    duration: "Duration",
+    play: "Play video: {title}",
   },
 
   lead: {
