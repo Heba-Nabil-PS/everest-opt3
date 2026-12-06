@@ -9,6 +9,7 @@ import { BreadcrumbJsonLd } from "@/components/seo/JsonLd";
 import { site } from "@/lib/data/site";
 import { getDictionary } from "@/lib/i18n";
 import { ClimateMap } from "@/components/art/ClimateMap";
+import { Reveal } from "@/components/motion/Reveal";
 import { localePath, type Locale } from "@/lib/i18n/config";
 
 /** One glyph per engineering capability, in dictionary order. */
@@ -77,7 +78,7 @@ export default async function InnovationPage(props: PageProps<"/[locale]/innovat
               <Image src="/images/rnd-engineers.jpg" alt="" fill sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover" />
             </div>
             <div>
-              <SectionHeading id="inhouse-heading" eyebrow={r.inHouse.eyebrow} title={r.inHouse.heading} inverse animate={false} />
+              <SectionHeading id="inhouse-heading" eyebrow={r.inHouse.eyebrow} title={r.inHouse.heading} inverse />
               <p className="mt-5 text-ink-inverse-muted">{r.inHouse.body}</p>
             </div>
           </div>
@@ -95,10 +96,10 @@ export default async function InnovationPage(props: PageProps<"/[locale]/innovat
             intro={r.capabilities.intro}
             align="center"
             inverse
-            animate={false}
+           
             className="mx-auto"
           />
-          <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <Reveal as="ul" stagger className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {r.capabilities.items.map((item, index) => (
               <li key={item.title} className="panel-dark panel-dark-hover flex flex-col gap-3 rounded-2xl p-6">
                 <span className="grid h-10 w-10 place-items-center rounded-xl bg-glacier-100 text-glacier-700">
@@ -108,7 +109,7 @@ export default async function InnovationPage(props: PageProps<"/[locale]/innovat
                 <p className="text-sm text-ink-muted">{item.body}</p>
               </li>
             ))}
-          </ul>
+          </Reveal>
         </Shell>
       </section>
 
@@ -116,19 +117,19 @@ export default async function InnovationPage(props: PageProps<"/[locale]/innovat
       <section aria-labelledby="solutions-heading" className="py-12 lg:py-16">
         <Shell>
           <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-            <SectionHeading id="solutions-heading" eyebrow={r.solutions.eyebrow} title={r.solutions.heading} intro={r.solutions.intro} inverse animate={false} />
+            <SectionHeading id="solutions-heading" eyebrow={r.solutions.eyebrow} title={r.solutions.heading} intro={r.solutions.intro} inverse />
             <ButtonLink href={path("/products")} icon="arrowRight" className="shrink-0">
               {r.solutions.cta}
             </ButtonLink>
           </div>
-          <ul className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          <Reveal as="ul" stagger className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {r.solutions.items.map((item) => (
               <li key={item} className="panel-dark flex items-center gap-3 rounded-xl px-5 py-4 text-sm font-medium text-ink-strong">
                 <span aria-hidden="true" className="h-2 w-2 shrink-0 rounded-full bg-glacier-400" />
                 {item}
               </li>
             ))}
-          </ul>
+          </Reveal>
         </Shell>
       </section>
 
@@ -141,7 +142,7 @@ export default async function InnovationPage(props: PageProps<"/[locale]/innovat
       >
         <Shell>
           <div className="grid gap-6 lg:grid-cols-2 lg:items-end lg:gap-14">
-            <SectionHeading id="testing-heading" eyebrow={r.testing.eyebrow} title={r.testing.heading} inverse animate={false} />
+            <SectionHeading id="testing-heading" eyebrow={r.testing.eyebrow} title={r.testing.heading} inverse />
             <div>
               <p className="text-ink-inverse-muted lg:text-lg">{r.testing.body}</p>
               <ul className="mt-5 flex flex-wrap gap-2">
@@ -161,7 +162,7 @@ export default async function InnovationPage(props: PageProps<"/[locale]/innovat
             </div>
             <div>
               <h3 className="font-display text-xl text-white">{r.testing.listHeading}</h3>
-              <ul className="mt-4 grid sm:grid-cols-2 sm:gap-x-8">
+              <Reveal as="ul" stagger className="mt-4 grid sm:grid-cols-2 sm:gap-x-8">
                 {r.testing.items.map((item) => (
                   <li key={item} className="flex items-start gap-3 border-t border-white/15 py-4 text-white/90">
                     <span className="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-glacier-400/15 text-glacier-300">
@@ -170,7 +171,7 @@ export default async function InnovationPage(props: PageProps<"/[locale]/innovat
                     {item}
                   </li>
                 ))}
-              </ul>
+              </Reveal>
             </div>
           </div>
         </Shell>
@@ -186,10 +187,10 @@ export default async function InnovationPage(props: PageProps<"/[locale]/innovat
             intro={r.recognition.intro}
             align="center"
             inverse
-            animate={false}
+           
             className="mx-auto"
           />
-          <ul className="mt-10 grid gap-4 md:grid-cols-3">
+          <Reveal as="ul" stagger className="mt-10 grid gap-4 md:grid-cols-3">
             {r.recognition.items.map((item, index) => (
               <li key={item.title} className="panel-dark flex flex-col gap-2 rounded-2xl p-6">
                 <span className="grid h-10 w-10 place-items-center rounded-xl bg-glacier-100 text-glacier-700">
@@ -199,7 +200,7 @@ export default async function InnovationPage(props: PageProps<"/[locale]/innovat
                 <p className="text-sm text-ink-muted">{item.body}</p>
               </li>
             ))}
-          </ul>
+          </Reveal>
           <p className="mx-auto mt-8 max-w-[70ch] text-center text-ink-inverse-muted">{r.recognition.outro}</p>
         </Shell>
       </section>
@@ -208,7 +209,7 @@ export default async function InnovationPage(props: PageProps<"/[locale]/innovat
       <section aria-labelledby="climates-heading" className="py-12 lg:py-16">
         <Shell className="grid gap-10 lg:grid-cols-2 lg:items-center lg:gap-14">
           <div>
-            <SectionHeading id="climates-heading" eyebrow={r.climates.eyebrow} title={r.climates.heading} inverse animate={false} />
+            <SectionHeading id="climates-heading" eyebrow={r.climates.eyebrow} title={r.climates.heading} inverse />
             {r.climates.paragraphs.map((paragraph) => (
               <p key={paragraph.slice(0, 24)} className="mt-5 text-ink-inverse-muted">
                 {paragraph}
@@ -238,22 +239,22 @@ export default async function InnovationPage(props: PageProps<"/[locale]/innovat
       {/* What we are building next */}
       <section aria-labelledby="future-heading" className="py-12 lg:py-16">
         <Shell>
-          <SectionHeading id="future-heading" eyebrow={r.future.eyebrow} title={r.future.heading} intro={r.future.intro} inverse animate={false} />
-          <ol className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-5">
+          <SectionHeading id="future-heading" eyebrow={r.future.eyebrow} title={r.future.heading} intro={r.future.intro} inverse />
+          <Reveal as="ol" stagger className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-5">
             {r.future.items.map((item, index) => (
               <li key={item} className="border-t-2 border-glacier-400 pt-4">
                 <span className="tabular text-sm font-semibold text-glacier-300">{String(index + 1).padStart(2, "0")}</span>
                 <p className="mt-2 text-white">{item}</p>
               </li>
             ))}
-          </ol>
+          </Reveal>
         </Shell>
       </section>
 
       {/* Closing */}
       <section aria-labelledby="rnd-closing-heading" className="pb-16 pt-4 lg:pb-20">
         <Shell>
-          <div className="flex flex-col gap-8 rounded-3xl border border-white/15 bg-[linear-gradient(135deg,#2b2a68,#131233)] p-8 lg:flex-row lg:items-center lg:justify-between lg:p-12">
+          <Reveal className="flex flex-col gap-8 rounded-3xl border border-white/15 bg-[linear-gradient(135deg,#2b2a68,#131233)] p-8 lg:flex-row lg:items-center lg:justify-between lg:p-12">
             <div>
               <Eyebrow inverse>{r.closing.eyebrow}</Eyebrow>
               <h2 id="rnd-closing-heading" className="mt-4 max-w-[24ch] text-3xl text-white md:text-4xl">
@@ -269,7 +270,7 @@ export default async function InnovationPage(props: PageProps<"/[locale]/innovat
                 {r.closing.secondary}
               </ButtonLink>
             </div>
-          </div>
+          </Reveal>
         </Shell>
       </section>
     </>

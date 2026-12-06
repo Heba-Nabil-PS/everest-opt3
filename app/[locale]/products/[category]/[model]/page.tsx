@@ -243,7 +243,7 @@ export default async function ProductPage(
       {/* Key benefits */}
       <section aria-labelledby="benefits-heading" className="py-12 lg:py-16">
         <Shell>
-          <SectionHeading id="benefits-heading" title={pp.keyBenefits} inverse animate={false} />
+          <SectionHeading id="benefits-heading" title={pp.keyBenefits} inverse />
           <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {benefits.map((benefit) => (
               <li key={benefit.title} className="panel-dark flex gap-4 rounded-2xl p-5">
@@ -264,7 +264,7 @@ export default async function ProductPage(
       {extraPhotos.length > 0 ? (
         <section aria-labelledby="photos-heading" className="py-12 lg:py-16">
           <Shell>
-            <SectionHeading id="photos-heading" title={pp.photosHeading} inverse animate={false} />
+            <SectionHeading id="photos-heading" title={pp.photosHeading} inverse />
             <ul className="mt-8 grid grid-cols-2 gap-4 lg:grid-cols-4">
               {extraPhotos.map((src, index) => (
                 <li key={src} className="panel-light relative aspect-square overflow-hidden rounded-2xl">

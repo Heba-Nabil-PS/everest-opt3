@@ -1,9 +1,11 @@
+import { Reveal } from "@/components/motion/Reveal";
 import { cn } from "@/lib/utils";
 
 /**
  * Key figures on the navy ground, as on the homepage's "At a glance": ruled
  * columns, no boxes. Large white value, a short cyan rule, then the label.
  * Two columns on phones, four from lg. Used on About, R&D and Global Presence.
+ * The columns rise in one after another as the row scrolls into view.
  */
 export function FigureRow({
   items,
@@ -13,7 +15,7 @@ export function FigureRow({
   className?: string;
 }) {
   return (
-    <dl className={cn("grid grid-cols-2 border-t border-white/15 lg:grid-cols-4", className)}>
+    <Reveal as="dl" stagger className={cn("grid grid-cols-2 border-t border-white/15 lg:grid-cols-4", className)}>
       {items.map((item) => (
         <div
           key={item.label}
@@ -26,6 +28,6 @@ export function FigureRow({
           </dd>
         </div>
       ))}
-    </dl>
+    </Reveal>
   );
 }

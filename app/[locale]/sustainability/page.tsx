@@ -8,6 +8,7 @@ import { Icon } from "@/components/ui/Icon";
 import { BreadcrumbJsonLd } from "@/components/seo/JsonLd";
 import { site } from "@/lib/data/site";
 import { getDictionary } from "@/lib/i18n";
+import { Reveal } from "@/components/motion/Reveal";
 import { localePath, type Locale } from "@/lib/i18n/config";
 
 /** Client-supplied illustration per focus area, by id. "products" (D) has
@@ -71,7 +72,7 @@ export default async function SustainabilityPage(props: PageProps<"/[locale]/sus
             title={s.approach.heading}
             align="center"
             inverse
-            animate={false}
+           
             className="mx-auto"
           />
           <p className="mx-auto mt-5 max-w-[100ch] text-ink-inverse-muted lg:text-lg">{s.approach.body}</p>
@@ -81,8 +82,8 @@ export default async function SustainabilityPage(props: PageProps<"/[locale]/sus
       {/* Focus areas */}
       <section aria-labelledby="areas-heading" className="py-12 lg:py-16">
         <Shell>
-          <SectionHeading id="areas-heading" eyebrow={s.areas.eyebrow} title={s.areas.heading} inverse animate={false} />
-          <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <SectionHeading id="areas-heading" eyebrow={s.areas.eyebrow} title={s.areas.heading} inverse />
+          <Reveal as="ul" stagger className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {s.areas.items.map((area, index) => {
               const image = areaImages[area.id];
               return (
@@ -106,14 +107,14 @@ export default async function SustainabilityPage(props: PageProps<"/[locale]/sus
                 </li>
               );
             })}
-          </ul>
+          </Reveal>
         </Shell>
       </section>
 
       {/* Way forward */}
       <section aria-labelledby="forward-heading" className="pb-16 pt-4 lg:pb-20">
         <Shell>
-          <div className="flex flex-col gap-8 rounded-3xl border border-white/15 bg-[linear-gradient(135deg,#2b2a68,#131233)] p-8 lg:flex-row lg:items-center lg:justify-between lg:p-12">
+          <Reveal className="flex flex-col gap-8 rounded-3xl border border-white/15 bg-[linear-gradient(135deg,#2b2a68,#131233)] p-8 lg:flex-row lg:items-center lg:justify-between lg:p-12">
             <div>
               <Eyebrow inverse>{s.closing.eyebrow}</Eyebrow>
               <h2 id="forward-heading" className="mt-4 max-w-[36ch] text-3xl text-white md:text-4xl">
@@ -133,7 +134,7 @@ export default async function SustainabilityPage(props: PageProps<"/[locale]/sus
                 {s.closing.secondary}
               </ButtonLink>
             </div>
-          </div>
+          </Reveal>
         </Shell>
       </section>
     </>

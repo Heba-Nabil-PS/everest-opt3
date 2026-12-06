@@ -16,7 +16,7 @@ export function WhyEverest({ locale, dictionary: d }: { locale: Locale; dictiona
   return (
     <section aria-labelledby="why-heading" className="relative py-12 lg:py-16">
       <Shell>
-        <SectionHeading id="why-heading" eyebrow={p.eyebrow} title={p.heading} inverse animate={false} />
+        <SectionHeading id="why-heading" eyebrow={p.eyebrow} title={p.heading} inverse />
 
         <ol className="mt-12 grid sm:grid-cols-2 lg:mt-16 lg:grid-cols-5">
           {p.items.map((item, index) => (

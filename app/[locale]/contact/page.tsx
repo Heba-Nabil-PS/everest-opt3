@@ -8,6 +8,7 @@ import { BreadcrumbJsonLd } from "@/components/seo/JsonLd";
 import { markets } from "@/lib/data/markets";
 import { site } from "@/lib/data/site";
 import { getDictionary } from "@/lib/i18n";
+import { Reveal } from "@/components/motion/Reveal";
 import { localePath, type Locale } from "@/lib/i18n/config";
 
 export async function generateMetadata(props: PageProps<"/[locale]/contact">): Promise<Metadata> {
@@ -159,11 +160,11 @@ export default async function ContactPage(props: PageProps<"/[locale]/contact">)
             align="center"
             className="mx-auto"
             inverse
-            animate={false}
+           
           />
 
           <h3 className="mt-12 font-display text-xl text-white">{d.contact.salesGroup}</h3>
-          <ul className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <Reveal as="ul" stagger className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {regional.map((market) => (
               <li key={market.country} className="panel-dark panel-dark-hover flex h-full flex-col rounded-2xl p-6">
                 <h4 className="font-display text-lg font-bold text-ink-strong">{market.name[typedLocale]}</h4>
@@ -184,10 +185,10 @@ export default async function ContactPage(props: PageProps<"/[locale]/contact">)
                 </div>
               </li>
             ))}
-          </ul>
+          </Reveal>
 
           <h3 className="mt-12 font-display text-xl text-white">{d.contact.serviceGroup}</h3>
-          <ul className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <Reveal as="ul" stagger className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {d.services.contacts.teams.map((team) => (
               <li key={team.email} className="panel-dark panel-dark-hover flex h-full flex-col rounded-2xl p-6">
                 <p className="text-2xs font-semibold uppercase tracking-[0.14em] text-glacier-600">{team.region}</p>
@@ -198,7 +199,7 @@ export default async function ContactPage(props: PageProps<"/[locale]/contact">)
                 </a>
               </li>
             ))}
-          </ul>
+          </Reveal>
         </Shell>
       </section>
     </>

@@ -7,6 +7,7 @@ import { CustomizeForm } from "@/components/forms/CustomizeForm";
 import { BreadcrumbJsonLd } from "@/components/seo/JsonLd";
 import { site } from "@/lib/data/site";
 import { getDictionary } from "@/lib/i18n";
+import { Reveal } from "@/components/motion/Reveal";
 import { localePath, type Locale } from "@/lib/i18n/config";
 
 export async function generateMetadata(props: PageProps<"/[locale]/customize">): Promise<Metadata> {
@@ -57,8 +58,8 @@ export default async function CustomizePage(props: PageProps<"/[locale]/customiz
       {/* What we can customize */}
       <section aria-labelledby="options-heading" className="py-12 lg:py-16">
         <Shell>
-          <SectionHeading id="options-heading" title={c.optionsHeading} intro={c.optionsIntro} inverse animate={false} />
-          <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <SectionHeading id="options-heading" title={c.optionsHeading} intro={c.optionsIntro} inverse />
+          <Reveal as="ul" stagger className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {c.options.map((option) => (
               <li key={option.id} className="panel-dark panel-dark-hover flex flex-col gap-3 rounded-2xl p-5">
                 <span className="grid h-10 w-10 place-items-center rounded-xl bg-glacier-100 text-glacier-700">
@@ -81,15 +82,15 @@ export default async function CustomizePage(props: PageProps<"/[locale]/customiz
                 <Icon name="arrowRight" size={20} className="mt-auto text-glacier-300 rtl:-scale-x-100" />
               </a>
             </li>
-          </ul>
+          </Reveal>
         </Shell>
       </section>
 
       {/* How it works */}
       <section aria-labelledby="how-heading" className="py-12 lg:py-16">
         <Shell>
-          <SectionHeading id="how-heading" title={c.howHeading} inverse animate={false} />
-          <ol className="mt-8 grid gap-4 md:grid-cols-3">
+          <SectionHeading id="how-heading" title={c.howHeading} inverse />
+          <Reveal as="ol" stagger className="mt-8 grid gap-4 md:grid-cols-3">
             {c.how.map((step, index) => (
               <li key={step.title} className="flex gap-4 border-t border-white/25 pt-5">
                 <span className="tabular font-display text-3xl text-glacier-300">
@@ -101,7 +102,7 @@ export default async function CustomizePage(props: PageProps<"/[locale]/customiz
                 </span>
               </li>
             ))}
-          </ol>
+          </Reveal>
         </Shell>
       </section>
 

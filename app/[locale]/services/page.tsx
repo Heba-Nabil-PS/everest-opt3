@@ -12,6 +12,7 @@ import { BreadcrumbJsonLd } from "@/components/seo/JsonLd";
 import { site } from "@/lib/data/site";
 import { getDictionary } from "@/lib/i18n";
 import { localePath, type Locale } from "@/lib/i18n/config";
+import { Reveal } from "@/components/motion/Reveal";
 import { cn } from "@/lib/utils";
 
 /** Stand-in photography per service, in dictionary order, until the new shoot. */
@@ -94,7 +95,7 @@ export default async function ServicesPage(props: PageProps<"/[locale]/services"
       <section aria-labelledby="offer-heading" className="py-12 lg:py-16">
         <Shell className="grid gap-12 lg:grid-cols-[1.45fr_1fr] lg:items-start">
           <div>
-            <SectionHeading id="offer-heading" eyebrow={s.offer.eyebrow} title={s.offer.heading} inverse animate={false} />
+            <SectionHeading id="offer-heading" eyebrow={s.offer.eyebrow} title={s.offer.heading} inverse />
             <div className="mt-8">
               <ServiceWheel items={s.items} centre={s.offer.centre} />
             </div>
@@ -151,7 +152,7 @@ export default async function ServicesPage(props: PageProps<"/[locale]/services"
       {/* Service by service */}
       <section aria-labelledby="detail-heading" className="py-12 lg:py-16">
         <Shell>
-          <SectionHeading id="detail-heading" eyebrow={s.detail.eyebrow} title={s.detail.heading} inverse animate={false} />
+          <SectionHeading id="detail-heading" eyebrow={s.detail.eyebrow} title={s.detail.heading} inverse />
           {/* As the mockup: no boxes, a picture and its text side by side,
               alternating sides, rows split by light rules. */}
           <RevealRows className="mt-10 divide-y divide-white/15 border-y border-white/15">
@@ -201,7 +202,7 @@ export default async function ServicesPage(props: PageProps<"/[locale]/services"
             <div className="mt-12 border-t border-hairline pt-8 text-center">
               <h3 className="font-display text-xl">{s.contacts.heading}</h3>
               <p className="mt-1 text-sm text-ink-muted">{s.contacts.body}</p>
-              <ul className="mt-5 grid gap-4 md:grid-cols-3">
+              <Reveal as="ul" stagger className="mt-5 grid gap-4 md:grid-cols-3">
                 {s.contacts.teams.map((team) => (
                   <li key={team.email} className="rounded-2xl border border-hairline bg-surface-muted p-5 text-start">
                     <p className="flex items-center gap-2 text-2xs font-semibold uppercase tracking-[0.14em] text-glacier-600">
@@ -214,7 +215,7 @@ export default async function ServicesPage(props: PageProps<"/[locale]/services"
                     </a>
                   </li>
                 ))}
-              </ul>
+              </Reveal>
             </div>
           </div>
         </Shell>

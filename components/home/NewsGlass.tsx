@@ -44,7 +44,7 @@ export function NewsGlass({ locale, dictionary: d }: { locale: Locale; dictionar
     <section aria-labelledby="news-heading" className="relative py-12 lg:py-16">
       <Shell>
         <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between sm:gap-10">
-          <SectionHeading id="news-heading" eyebrow={n.eyebrow} title={n.heading} inverse animate={false} />
+          <SectionHeading id="news-heading" eyebrow={n.eyebrow} title={n.heading} inverse />
           <Link
             href={localePath(locale, "/news")}
             className="group inline-flex min-h-11 shrink-0 items-center gap-2 text-sm font-semibold text-glacier-300 no-underline"

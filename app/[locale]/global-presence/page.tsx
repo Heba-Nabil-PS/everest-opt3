@@ -11,6 +11,7 @@ import { presenceLocations } from "@/lib/data/locations";
 import { filmFor } from "@/lib/data/news";
 import { site } from "@/lib/data/site";
 import { getDictionary } from "@/lib/i18n";
+import { Reveal } from "@/components/motion/Reveal";
 import { localePath, type Locale } from "@/lib/i18n/config";
 
 export async function generateMetadata(props: PageProps<"/[locale]/global-presence">): Promise<Metadata> {
@@ -79,7 +80,7 @@ export default async function GlobalPresencePage(props: PageProps<"/[locale]/glo
       {/* Interactive map */}
       <section aria-labelledby="map-heading" className="py-12 lg:py-16">
         <Shell>
-          <SectionHeading id="map-heading" eyebrow={p.map.eyebrow} title={p.map.heading} intro={p.map.intro} inverse animate={false} />
+          <SectionHeading id="map-heading" eyebrow={p.map.eyebrow} title={p.map.heading} intro={p.map.intro} inverse />
 
           <FigureRow items={p.map.stats} className="mt-8" />
 
@@ -107,7 +108,7 @@ export default async function GlobalPresencePage(props: PageProps<"/[locale]/glo
       {/* Closing: to the Contact page */}
       <section aria-labelledby="presence-cta-heading" className="pb-16 pt-4 lg:pb-20">
         <Shell>
-          <div className="flex flex-col gap-8 rounded-3xl border border-white/15 bg-[linear-gradient(135deg,#2b2a68,#131233)] p-8 lg:flex-row lg:items-center lg:justify-between lg:p-12">
+          <Reveal className="flex flex-col gap-8 rounded-3xl border border-white/15 bg-[linear-gradient(135deg,#2b2a68,#131233)] p-8 lg:flex-row lg:items-center lg:justify-between lg:p-12">
             <div>
               <h2 id="presence-cta-heading" className="max-w-[24ch] text-3xl text-white md:text-4xl">
                 {p.cta.heading}
@@ -117,7 +118,7 @@ export default async function GlobalPresencePage(props: PageProps<"/[locale]/glo
             <ButtonLink href={path("/contact")} icon="arrowRight" className="shrink-0">
               {p.cta.primary}
             </ButtonLink>
-          </div>
+          </Reveal>
         </Shell>
       </section>
     </>

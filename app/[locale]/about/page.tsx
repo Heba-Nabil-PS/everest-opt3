@@ -12,6 +12,8 @@ import { filmFor } from "@/lib/data/news";
 import { site } from "@/lib/data/site";
 import { getDictionary } from "@/lib/i18n";
 import { localePath, type Locale } from "@/lib/i18n/config";
+import { Reveal } from "@/components/motion/Reveal";
+import { TextReveal } from "@/components/motion/TextReveal";
 import { cn } from "@/lib/utils";
 
 /** Initials for a leader whose approved portrait has not been supplied yet. */
@@ -70,14 +72,20 @@ export default async function AboutPage(props: PageProps<"/[locale]/about">) {
         <Shell>
           <div className="grid gap-10 lg:grid-cols-2 lg:items-center lg:gap-14">
             <div>
-              <SectionHeading id="story-heading" eyebrow={a.overview.eyebrow} title={a.overview.heading} inverse animate={false} />
+              <SectionHeading id="story-heading" eyebrow={a.overview.eyebrow} title={a.overview.heading} inverse />
+              {/* `scrub`: each paragraph lights up word by word with the scroll,
+                  as on the earlier About. Each drives its own trigger, so a
+                  plain wrapper here: a staggered Reveal would fight them. */}
               <div className="mt-6 flex flex-col gap-4 text-ink-inverse-muted">
                 {a.overview.paragraphs.map((paragraph) => (
-                  <p key={paragraph.slice(0, 24)}>{paragraph}</p>
+                  <TextReveal as="p" variant="scrub" key={paragraph.slice(0, 24)}>
+                    {paragraph}
+                  </TextReveal>
                 ))}
               </div>
             </div>
             {/* The anniversary film in place of the story photo; plays in a lightbox on click. */}
+            <Reveal animation="scale-in">
             <FilmCover
               film={filmFor(typedLocale)}
               fallbackPoster="/images/hero-factory.jpg"
@@ -89,6 +97,7 @@ export default async function AboutPage(props: PageProps<"/[locale]/about">) {
                 brand: d.home.news.brand,
               }}
             />
+            </Reveal>
           </div>
 
           <FigureRow items={a.overview.stats} className="mt-10" />
@@ -105,10 +114,10 @@ export default async function AboutPage(props: PageProps<"/[locale]/about">) {
             intro={a.mvv.brandMessage}
             align="center"
             inverse
-            animate={false}
+           
             className="mx-auto"
           />
-          <div className="mt-10 grid gap-5 md:grid-cols-2">
+          <Reveal as="div" stagger className="mt-10 grid gap-5 md:grid-cols-2">
             {[
               { block: a.mvv.mission, icon: "gauge" as const },
               { block: a.mvv.vision, icon: "globe" as const },
@@ -122,7 +131,7 @@ export default async function AboutPage(props: PageProps<"/[locale]/about">) {
                 <p className="mt-3 max-w-[44ch] font-display text-xl leading-snug text-ink-strong md:text-2xl">{block.body}</p>
               </article>
             ))}
-          </div>
+          </Reveal>
         </Shell>
       </section>
 
@@ -135,9 +144,9 @@ export default async function AboutPage(props: PageProps<"/[locale]/about">) {
             title={a.mvv.values.heading}
             intro={a.mvv.values.intro}
             inverse
-            animate={false}
+           
           />
-          <ol className="divide-y divide-hairline border-y border-hairline">
+          <Reveal as="ol" stagger className="divide-y divide-hairline border-y border-hairline">
             {a.mvv.values.items.map((value, index) => (
               <li key={value.title}>
                 <details className="group" open={index === 0}>
@@ -152,7 +161,7 @@ export default async function AboutPage(props: PageProps<"/[locale]/about">) {
                 </details>
               </li>
             ))}
-          </ol>
+          </Reveal>
         </Shell>
       </section>
 
@@ -165,9 +174,9 @@ export default async function AboutPage(props: PageProps<"/[locale]/about">) {
             title={a.leadership.heading}
             intro={a.leadership.intro}
             inverse
-            animate={false}
+           
           />
-          <ul className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <Reveal as="ul" stagger className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {directors.map((person) => (
               <li key={person.id} className="panel-dark overflow-hidden rounded-2xl">
                 <div className="relative aspect-4/5 bg-ice">
@@ -193,14 +202,14 @@ export default async function AboutPage(props: PageProps<"/[locale]/about">) {
                 </div>
               </li>
             ))}
-          </ul>
+          </Reveal>
         </Shell>
       </section>
 
       {/* Closing band */}
       <section aria-labelledby="about-cta-heading" className="pb-16 pt-4 lg:pb-20">
         <Shell>
-          <div className="flex flex-col gap-8 rounded-3xl border border-white/15 bg-[linear-gradient(135deg,#2b2a68,#131233)] p-8 lg:flex-row lg:items-center lg:justify-between lg:p-12">
+          <Reveal className="flex flex-col gap-8 rounded-3xl border border-white/15 bg-[linear-gradient(135deg,#2b2a68,#131233)] p-8 lg:flex-row lg:items-center lg:justify-between lg:p-12">
             <div>
               <Eyebrow inverse>{a.cta.eyebrow}</Eyebrow>
               <h2 id="about-cta-heading" className="mt-4 max-w-[22ch] text-3xl text-white md:text-4xl">
@@ -216,7 +225,7 @@ export default async function AboutPage(props: PageProps<"/[locale]/about">) {
                 {a.cta.secondary}
               </ButtonLink>
             </div>
-          </div>
+          </Reveal>
         </Shell>
       </section>
     </>
