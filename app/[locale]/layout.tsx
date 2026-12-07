@@ -8,6 +8,9 @@ import { Footer } from "@/components/layout/Footer";
 import { BackToTop } from "@/components/layout/BackToTop";
 import { MobileQuoteBar } from "@/components/layout/MobileQuoteBar";
 import { PageTransition } from "@/components/motion/PageTransition";
+import { SmoothScroll } from "@/components/motion/SmoothScroll";
+import { Cursor } from "@/components/motion/Cursor";
+import { GlassSpotlight } from "@/components/motion/GlassSpotlight";
 import { AuroraOrbs } from "@/components/motion/AuroraOrbs";
 import { QuoteModalProvider } from "@/components/forms/QuoteModal";
 import { categories, products } from "@/lib/data/products";
@@ -106,10 +109,9 @@ export default async function LocaleLayout(props: LayoutProps<"/[locale]">) {
       <body suppressHydrationWarning className="theme-aurora flex min-h-dvh flex-col">
         <script
           dangerouslySetInnerHTML={{
-            /* Calm by default: the client asked for less animation, so scroll-driven
-               reveals, parallax and counters stay off for everyone (content is
-               simply shown). Hover feedback and the hero slideshow remain. */
-            __html: `document.documentElement.classList.remove('no-js');document.documentElement.classList.add('motion-off')`,
+            /* Motion is on, as on the earlier site; only visitors who ask their
+               system for reduced motion get the calm mode (content simply shown). */
+            __html: `document.documentElement.classList.remove('no-js');if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('motion-off')}`,
           }}
         />
 
@@ -133,6 +135,12 @@ export default async function LocaleLayout(props: LayoutProps<"/[locale]">) {
           <BackToTop label={d.a11y.backToTop} />
           <MobileQuoteBar label={d.cta.requestQuote} />
         </QuoteModalProvider>
+
+        {/* The motion layer: inertial wheel scroll and the pointer follower.
+            Both switch themselves off for touch and reduced motion. */}
+        <SmoothScroll />
+        <Cursor />
+        <GlassSpotlight />
       </body>
     </html>
   );

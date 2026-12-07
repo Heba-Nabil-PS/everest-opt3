@@ -1649,9 +1649,9 @@ html:has(.theme-aurora) body {
   }
 }
 
-/* Calm mode (on by default, see the [locale] layout): the client asked for
-   less animation. Looping decorative motion stops; the ground light holds
-   still. Hover and focus transitions are kept, they are feedback. */
+/* Calm mode (only for visitors who ask for reduced motion, see the [locale]
+   layout). Looping decorative motion stops; the ground light holds still.
+   Hover and focus transitions are kept, they are feedback. */
 html.motion-off :is(
     .aurora-blob,
     .custom-card,
