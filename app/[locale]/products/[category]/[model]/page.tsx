@@ -120,17 +120,21 @@ export default async function ProductPage(
     { label: pp.specSheet, href: specSheetFor(product.slug, typedLocale) },
     { label: pp.userManual, href: manualFor(product.slug, typedLocale) },
     { label: pp.rangeBrochure, href: brochureFor(product.categorySlug, typedLocale) },
+    /* No energy label file yet: listed, marked "On request". */
+    { label: pp.energyLabel, href: null },
   ];
 
   const technical: { label: string; value: string; ltr?: boolean }[] = [
     {
-      label: d.specs.dimensions,
+      label: pp.externalDimensions,
       value: `${specs.dimensions.width} × ${specs.dimensions.depth} × ${specs.dimensions.height} mm`,
       ltr: true,
     },
-    { label: d.specs.capacity, value: `${specs.capacity} ${d.units.litres}`, ltr: true },
-    { label: d.specs.netCapacity, value: `${specs.netCapacity} ${d.units.litres}`, ltr: true },
-    { label: d.specs.shelves, value: specs.shelves[typedLocale] },
+    /* Not supplied by the client yet. */
+    { label: pp.internalDimensions, value: pp.onRequest },
+    { label: pp.grossVolume, value: `${specs.capacity} ${d.units.litres}`, ltr: true },
+    { label: pp.netVolume, value: `${specs.netCapacity} ${d.units.litres}`, ltr: true },
+    { label: pp.numberOfShelves, value: specs.shelves[typedLocale] },
     {
       label: d.specs.temperatureRange,
       value: `${specs.temperatureRange.min}…${specs.temperatureRange.max} ${d.units.celsius}`,
@@ -142,6 +146,8 @@ export default async function ProductPage(
     { label: d.specs.annualConsumption, value: `${specs.annualConsumption} ${d.units.kwh}`, ltr: true },
     { label: d.specs.power, value: specs.power, ltr: true },
     { label: d.specs.netWeight, value: `${specs.netWeight} kg`, ltr: true },
+    /* Not supplied by the client yet. */
+    { label: pp.containerLoading, value: pp.onRequest },
   ];
 
   const extraPhotos = product.images.slice(1, 5);
@@ -246,7 +252,7 @@ export default async function ProductPage(
           <SectionHeading id="benefits-heading" title={pp.keyBenefits} inverse />
           <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {benefits.map((benefit) => (
-              <li key={benefit.title} className="panel-dark flex gap-4 rounded-2xl p-5">
+              <li key={benefit.title} className="panel-light flex gap-4 rounded-2xl p-5">
                 <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-glacier-100 text-glacier-700">
                   <Icon name={benefit.icon} size={20} />
                 </span>
@@ -290,11 +296,20 @@ export default async function ProductPage(
             <ul className="mt-6 flex flex-col gap-3">
               {files.map((file) => (
                 <li key={file.label}>
+                  {file.href === null ? (
+                    <div className="panel-light flex min-h-14 items-center justify-between gap-3 rounded-xl px-4 text-sm font-semibold text-ink-strong">
+                      <span className="flex items-center gap-3">
+                        <Icon name="document" size={20} className="text-glacier-600" />
+                        {file.label}
+                      </span>
+                      <span className="text-xs font-normal text-ink-muted">{pp.onRequest}</span>
+                    </div>
+                  ) : (
                   <a
                     href={file.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="panel-dark panel-dark-hover flex min-h-14 items-center justify-between gap-3 rounded-xl px-4 text-sm font-semibold text-ink-strong no-underline"
+                    className="panel-light panel-light-hover flex min-h-14 items-center justify-between gap-3 rounded-xl px-4 text-sm font-semibold text-ink-strong no-underline"
                   >
                     <span className="flex items-center gap-3">
                       <Icon name="document" size={20} className="text-glacier-600" />
@@ -305,6 +320,7 @@ export default async function ProductPage(
                       <Icon name="download" size={16} />
                     </span>
                   </a>
+                  )}
                 </li>
               ))}
             </ul>

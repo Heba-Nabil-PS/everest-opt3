@@ -105,7 +105,7 @@ export const pages = {
       "frameless-led": "Frameless LED",
     },
     categoriesHeading: "Choose a range",
-    allModelsHeading: "Every model",
+    allModelsHeading: "Our range",
     allModelsIntro:
       "All {n} models across chillers and freezers, filterable in one grid.",
     filters: {
@@ -182,6 +182,15 @@ export const pages = {
     specSheet: "Specification sheet",
     userManual: "User manual",
     rangeBrochure: "Range brochure",
+    energyLabel: "Energy label",
+    /* Technical information rows, as named in the client mockup. */
+    externalDimensions: "External dimensions (W x D x H)",
+    internalDimensions: "Internal dimensions",
+    grossVolume: "Gross volume",
+    netVolume: "Net volume",
+    numberOfShelves: "Number of shelves",
+    containerLoading: "Container loading (20ft / 40ft)",
+    onRequest: "On request",
     ctaHeading: "Interested in this model?",
     ctaBody: "Get a quote or customise it with your brand.",
   },
@@ -398,7 +407,7 @@ export const pages = {
       heading: "Excellence today, responsibility for tomorrow",
       body: "Discover how Everest is building a more sustainable future across our operations and value chain.",
       primary: "Our Sustainability",
-      secondary: "R&D & Innovation",
+      secondary: "Research & Development",
     },
   },
 
@@ -438,7 +447,7 @@ export const pages = {
         "Through continuous improvement and collective responsibility, we aim to contribute to a more sustainable future for our business, customers and communities.",
       ],
       primary: "Business Excellence",
-      secondary: "R&D & Innovation",
+      secondary: "Research & Development",
     },
   },
 
@@ -791,7 +800,7 @@ export const pages = {
     },
     hero: {
       eyebrow: "Request a quote",
-      headline: "Tell us what you need to cool.",
+      headline: "Inquiry",
       subline:
         "The more detail you give, the sharper the first reply. Outlet count, pack format, target temperature and delivery window are the four that matter most.",
     },
@@ -820,17 +829,17 @@ export const pages = {
     optionsHeading: "What we can customize",
     optionsIntro: "Mix and match the options below.",
     options: [
-      { id: "brand-wrap", icon: "palette", title: "Brand wrap and graphics", body: "Your colours, logo and artwork on the cabinet and doors." },
+      { id: "brand-wrap", icon: "palette", title: "Brand wrap and graphics", chip: "Brand wrap", body: "Your colours, logo and artwork on the cabinet and doors." },
       { id: "lcd-canopy", icon: "monitor", title: "LCD canopy", body: "A digital screen on top of the cooler for promotions and brand content." },
       { id: "glass-etching", icon: "etch", title: "Glass etching", body: "Your logo etched into the glass door for a premium finish." },
       { id: "wooden-panels", icon: "panels", title: "Wooden side panels", body: "A warm, natural look for hotels, cafés and premium spaces." },
-      { id: "shelves", icon: "shelves", title: "Roto and gravity shelves", body: "Shelving that keeps products moving to the front and always visible." },
+      { id: "shelves", icon: "shelves", title: "Roto and gravity shelves", chip: "Roto / gravity shelves", body: "Shelving that keeps products moving to the front and always visible." },
       { id: "smart-controller", icon: "chip", title: "Smart controller", body: "Intelligent temperature control that saves energy and protects your products." },
-      { id: "asset-tracking", icon: "pin", title: "Asset tracking and connectivity", body: "Know where every cooler is and how it is performing, in real time." },
+      { id: "asset-tracking", icon: "pin", title: "Asset tracking and connectivity", chip: "Asset tracking", body: "Know where every cooler is and how it is performing, in real time." },
       { id: "camera", icon: "camera", title: "Camera solutions", body: "Smart cameras that monitor stock and what shoppers take." },
       { id: "e-lock", icon: "lock", title: "E-Lock", body: "Electronic locking to keep stock secure in unattended locations." },
       { id: "lighting", icon: "bulb", title: "Lighting and canopy", body: "Branded canopies and LED lighting that make products stand out." },
-      { id: "size-doors", icon: "door", title: "Size and door options", body: "Choose the capacity, door count and frame style that fits your space." },
+      { id: "size-doors", icon: "door", title: "Size and door options", chip: null, body: "Choose the capacity, door count and frame style that fits your space." },
     ],
     somethingElse: { title: "Something else?", body: "Tell us what you have in mind and our engineers will make it happen." },
     howHeading: "How it works",

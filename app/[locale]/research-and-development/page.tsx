@@ -13,16 +13,20 @@ import { Reveal } from "@/components/motion/Reveal";
 import { TextReveal } from "@/components/motion/TextReveal";
 import { localePath, type Locale } from "@/lib/i18n/config";
 
+/** Client-supplied logo per recognition card (Dec amend); the last card keeps
+ *  an icon. ISO 22044 / BEE India has no logo supplied yet. */
+const recognitionLogos: (string | undefined)[] = ["/images/excellence/iso-17025-logo.png", undefined, undefined];
+
 /** One glyph per engineering capability, in dictionary order. */
 const capabilityIcons: IconName[] = ["cube", "layers", "snow", "bolt", "temperature", "wrench"];
 
-export async function generateMetadata(props: PageProps<"/[locale]/innovation">): Promise<Metadata> {
+export async function generateMetadata(props: PageProps<"/[locale]/research-and-development">): Promise<Metadata> {
   const { locale } = await props.params;
   const d = getDictionary(locale);
   return {
     title: d.innovation.meta.title,
     description: d.innovation.meta.description,
-    alternates: { canonical: `/${locale}/innovation` },
+    alternates: { canonical: `/${locale}/research-and-development` },
   };
 }
 
@@ -31,7 +35,7 @@ export async function generateMetadata(props: PageProps<"/[locale]/innovation">)
  * customer brand names appear on this page; customer approvals are described
  * generically. Photographs are stand-ins until the new shoot.
  */
-export default async function InnovationPage(props: PageProps<"/[locale]/innovation">) {
+export default async function InnovationPage(props: PageProps<"/[locale]/research-and-development">) {
   const { locale } = await props.params;
   const typedLocale = locale as Locale;
   const d = getDictionary(locale);
@@ -43,7 +47,7 @@ export default async function InnovationPage(props: PageProps<"/[locale]/innovat
       <BreadcrumbJsonLd
         items={[
           { name: d.common.home, url: `${site.url}${path("/")}` },
-          { name: d.nav.innovation, url: `${site.url}${path("/innovation")}` },
+          { name: d.nav.innovation, url: `${site.url}${path("/research-and-development")}` },
         ]}
       />
 
@@ -102,7 +106,7 @@ export default async function InnovationPage(props: PageProps<"/[locale]/innovat
           />
           <Reveal as="ul" stagger className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {r.capabilities.items.map((item, index) => (
-              <li key={item.title} className="panel-dark panel-dark-hover flex flex-col gap-3 rounded-2xl p-6">
+              <li key={item.title} className="panel-light panel-light-hover flex flex-col gap-3 rounded-2xl p-6">
                 <span className="grid h-10 w-10 place-items-center rounded-xl bg-glacier-100 text-glacier-700">
                   <Icon name={capabilityIcons[index] ?? "cube"} size={20} />
                 </span>
@@ -125,7 +129,7 @@ export default async function InnovationPage(props: PageProps<"/[locale]/innovat
           </div>
           <Reveal as="ul" stagger className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {r.solutions.items.map((item) => (
-              <li key={item} className="panel-dark flex items-center gap-3 rounded-xl px-5 py-4 text-sm font-medium text-ink-strong">
+              <li key={item} className="panel-light flex items-center gap-3 rounded-xl px-5 py-4 text-sm font-medium text-ink-strong">
                 <span aria-hidden="true" className="h-2 w-2 shrink-0 rounded-full bg-glacier-400" />
                 {item}
               </li>
@@ -157,15 +161,17 @@ export default async function InnovationPage(props: PageProps<"/[locale]/innovat
             </div>
           </div>
 
-          <div className="mt-10 grid gap-8 lg:mt-14 lg:grid-cols-2 lg:items-center lg:gap-14">
-            <div className="relative aspect-16/10 overflow-hidden rounded-3xl border border-white/10">
+          {/* Photo and capabilities share one height: the capabilities fill
+              the column as a 2 × 3 grid of tiles, as in the mockup. */}
+          <div className="mt-10 grid gap-8 lg:mt-14 lg:grid-cols-2 lg:items-stretch lg:gap-14">
+            <div className="relative aspect-16/10 overflow-hidden rounded-3xl border border-white/10 lg:aspect-auto lg:min-h-full">
               <Image src="/images/rnd-testing.jpg" alt="" fill sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover" />
             </div>
-            <div>
+            <div className="flex flex-col">
               <h3 className="font-display text-xl text-white">{r.testing.listHeading}</h3>
-              <Reveal as="ul" stagger className="mt-4 grid sm:grid-cols-2 sm:gap-x-8">
+              <Reveal as="ul" stagger className="mt-5 grid flex-1 auto-rows-fr gap-3 sm:grid-cols-2">
                 {r.testing.items.map((item) => (
-                  <li key={item} className="flex items-start gap-3 border-t border-white/15 py-4 text-white/90">
+                  <li key={item} className="flex items-center gap-3 rounded-2xl border border-white/15 bg-white/[0.04] px-5 py-4 text-white/90">
                     <span className="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-glacier-400/15 text-glacier-300">
                       <Icon name="check" size={16} />
                     </span>
@@ -193,10 +199,16 @@ export default async function InnovationPage(props: PageProps<"/[locale]/innovat
           />
           <Reveal as="ul" stagger className="mt-10 grid gap-4 md:grid-cols-3">
             {r.recognition.items.map((item, index) => (
-              <li key={item.title} className="panel-dark flex flex-col gap-2 rounded-2xl p-6">
-                <span className="grid h-10 w-10 place-items-center rounded-xl bg-glacier-100 text-glacier-700">
-                  <Icon name={index === 2 ? "star" : "shield"} size={20} />
-                </span>
+              <li key={item.title} className="panel-light flex flex-col gap-2 rounded-2xl p-6">
+                {recognitionLogos[index] ? (
+                  <span className="relative block h-24 w-24">
+                    <Image src={recognitionLogos[index]!} alt={item.title} fill sizes="96px" className="object-contain" />
+                  </span>
+                ) : (
+                  <span className="grid h-10 w-10 place-items-center rounded-xl bg-glacier-100 text-glacier-700">
+                    <Icon name={index === 2 ? "star" : "shield"} size={20} />
+                  </span>
+                )}
                 <h3 className="mt-2 font-display text-lg font-bold">{item.title}</h3>
                 <p className="text-sm text-ink-muted">{item.body}</p>
               </li>
@@ -217,7 +229,7 @@ export default async function InnovationPage(props: PageProps<"/[locale]/innovat
               </p>
             ))}
           </div>
-          <div className="panel-dark rounded-3xl p-7">
+          <div className="panel-light rounded-3xl p-7">
             <p className="text-2xs font-semibold uppercase tracking-[0.18em] text-ink-muted">{r.climates.cardLabel}</p>
             <div aria-hidden="true" className="mt-5 h-2.5 rounded-full bg-[linear-gradient(90deg,#2cbae2,#23225b_55%,#e0603a)] rtl:bg-[linear-gradient(270deg,#2cbae2,#23225b_55%,#e0603a)]" />
             <div className="mt-4 flex justify-between gap-6">

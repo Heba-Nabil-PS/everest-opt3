@@ -43,7 +43,7 @@ export function Hero({ locale, dictionary: d }: { locale: Locale; dictionary: Di
       tab: s.technology.tab,
       title: s.technology.title,
       body: s.technology.body,
-      cta: { href: path("/innovation"), label: s.technology.cta },
+      cta: { href: path("/research-and-development"), label: s.technology.cta },
     },
     {
       id: "sustainability",

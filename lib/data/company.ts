@@ -35,7 +35,6 @@ export const directors: Person[] = [
       en: "Leads group strategy, key beverage partnerships including Varun Beverages, and market development across the group's factories and 86 supplied countries.",
       ar: "يقود استراتيجية المجموعة والشراكات الرئيسية مع شركات المشروبات ومنها فارون للمشروبات، وتطوير الأسواق عبر مصانع المجموعة والدول الـ86 التي تورّد إليها.",
     },
-    photo: "/images/director-3.jpg",
   },
   {
     id: "director-operations",
@@ -45,7 +44,6 @@ export const directors: Person[] = [
       en: "Runs manufacturing across the group's plants, capacity planning for 600,000+ units a year and the supply chain behind every national rollout.",
       ar: "يدير التصنيع عبر مصانع المجموعة، وتخطيط طاقة إنتاجية تتجاوز 600,000 وحدة سنوياً، وسلسلة التوريد وراء كل عملية طرح وطنية.",
     },
-    photo: "/images/director-1.jpg",
   },
   {
     id: "director-cfo",
@@ -55,7 +53,6 @@ export const directors: Person[] = [
       en: "Oversees group finance, investment in new capacity such as the Egypt and India mega plants, and governance across joint ventures.",
       ar: "تشرف على مالية المجموعة والاستثمار في الطاقات الجديدة مثل المصنعين الضخمين في مصر والهند، والحوكمة عبر المشاريع المشتركة.",
     },
-    photo: "/images/director-4.jpg",
   },
 ];
 

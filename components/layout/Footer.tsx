@@ -23,7 +23,7 @@ export function Footer({ locale, dictionary: d }: { locale: Locale; dictionary: 
       heading: d.footer.columns.company,
       links: [
         { label: d.footer.links.about, href: path("/about") },
-        { label: d.footer.links.innovation, href: path("/innovation") },
+        { label: d.footer.links.innovation, href: path("/research-and-development") },
         { label: d.footer.links.businessExcellence, href: path("/business-excellence") },
         { label: d.footer.links.sustainability, href: path("/sustainability") },
         { label: d.footer.links.presence, href: path("/global-presence") },

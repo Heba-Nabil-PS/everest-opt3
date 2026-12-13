@@ -22,7 +22,7 @@ export function WhyEverest({ locale, dictionary: d }: { locale: Locale; dictiona
           {p.items.map((item, index) => (
             <li
               key={item.title}
-              className="flex flex-col border-white/20 py-8 max-lg:border-t sm:pe-6 lg:border-s lg:px-6 lg:py-2 lg:first:border-s-0 lg:first:ps-0"
+              className="flex flex-col border-white/20 py-8 max-lg:border-t sm:pe-6 lg:border-s lg:px-3 lg:py-2 xl:px-6 lg:first:border-s-0 lg:first:ps-0"
             >
               <span className="tabular text-sm text-white/70">{String(index + 1).padStart(2, "0")}</span>
               <h3 className="mt-3 text-xl leading-snug font-normal text-white">{item.title}</h3>
@@ -30,7 +30,7 @@ export function WhyEverest({ locale, dictionary: d }: { locale: Locale; dictiona
               <div className="mt-auto pt-8">
                 <Link
                   href={localePath(locale, item.link.href)}
-                  className="inline-flex min-h-11 items-center gap-2 rounded-full border border-white/50 px-5 text-sm text-white no-underline transition-colors hover:border-glacier-300 hover:text-glacier-300"
+                  className="inline-flex min-h-11 items-center gap-1.5 whitespace-nowrap rounded-full border border-white/50 px-3 text-xs text-white xl:gap-2 xl:px-4 xl:text-sm no-underline transition-colors hover:border-glacier-300 hover:text-glacier-300"
                 >
                   {item.link.label}
                   <Icon name="arrowRight" size={16} className="rtl:-scale-x-100" />

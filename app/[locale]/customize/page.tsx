@@ -61,7 +61,7 @@ export default async function CustomizePage(props: PageProps<"/[locale]/customiz
           <SectionHeading id="options-heading" title={c.optionsHeading} intro={c.optionsIntro} inverse />
           <Reveal as="ul" stagger className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {c.options.map((option) => (
-              <li key={option.id} className="panel-dark panel-dark-hover flex flex-col gap-3 rounded-2xl p-5">
+              <li key={option.id} className="panel-light panel-light-hover flex flex-col gap-3 rounded-2xl p-5">
                 <span className="grid h-10 w-10 place-items-center rounded-xl bg-glacier-100 text-glacier-700">
                   <Icon name={option.icon as IconName} size={20} />
                 </span>

@@ -70,7 +70,7 @@ export function buildSearchIndex(locale: Locale, d: Dictionary): SearchEntry[] {
   const pageEntries: SearchEntry[] = [
     { id: "page-products", title: d.nav.products, detail: d.products.hero.subline, href: path("/products") },
     { id: "page-industries", title: d.nav.industries, detail: d.industries.hero.subline, href: path("/industries") },
-    { id: "page-innovation", title: d.nav.innovation, detail: d.innovation.hero.subline, href: path("/innovation") },
+    { id: "page-innovation", title: d.nav.innovation, detail: d.innovation.hero.subline, href: path("/research-and-development") },
     { id: "page-business-excellence", title: d.nav.businessExcellence, detail: d.excellence.hero.subline, href: path("/business-excellence") },
     { id: "page-sustainability", title: d.nav.sustainability, detail: d.sustainability.hero.subline, href: path("/sustainability") },
     { id: "page-services", title: d.nav.services, detail: d.services.hero.subline, href: path("/services") },

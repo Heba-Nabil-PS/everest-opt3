@@ -49,7 +49,7 @@ export function TechnologySection({
             ))}
           </Reveal>
 
-          <ButtonLink href={localePath(locale, "/innovation")} className="mt-10" icon="arrowRight">
+          <ButtonLink href={localePath(locale, "/research-and-development")} className="mt-10" icon="arrowRight">
             {d.home.technology.cta}
           </ButtonLink>
         </div>

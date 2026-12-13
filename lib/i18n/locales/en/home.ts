@@ -35,10 +35,10 @@ export const home = {
           cta: "View Products",
         },
         technology: {
-          tab: "R&D & Innovation",
+          tab: "Research & Development",
           title: "Engineering what's next",
           body: "Innovation drives everything we build. Our in-house R&D team keeps developing smarter, more efficient coolers, so our partners stay ahead of the market.",
-          cta: "Discover Our R&D",
+          cta: "Discover Research & Development",
         },
         sustainability: {
           tab: "Sustainability",
@@ -107,7 +107,7 @@ export const home = {
       {
         title: "Intelligent engineering and innovation",
         body: "Our in-house R&D team develops smarter, more efficient coolers, from connected technology to energy-saving design. Discover how we innovate.",
-        link: { label: "R&D & Innovation", href: "/innovation" },
+        link: { label: "Research & Development", href: "/research-and-development" },
       },
       {
         title: "Sustainability initiatives",
@@ -144,7 +144,7 @@ export const home = {
         body: "R290 hydrocarbon platforms are already in series production across the visi and counter-top ranges.",
       },
     ],
-    cta: "Discover Our R&D",
+    cta: "Discover Research & Development",
     savingsLabel: "Energy saving with EMMD",
     baselineLabel: "Comparable fixed-speed unit",
   },
@@ -251,7 +251,7 @@ export const home = {
 
   lead: {
     eyebrow: "Request a quote",
-    heading: "Tell us what you need to cool.",
+    heading: "Inquiry",
     body: "Send the outline and an Everest sales engineer comes back within one business day with indicative specification, lead time and pricing.",
     reassurance: [
       "A named engineer, not a call-centre queue",

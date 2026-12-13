@@ -16,16 +16,6 @@ import { Reveal } from "@/components/motion/Reveal";
 import { TextReveal } from "@/components/motion/TextReveal";
 import { cn } from "@/lib/utils";
 
-/** Initials for a leader whose approved portrait has not been supplied yet. */
-const initials = (name: string) =>
-  name
-    .replace(/^(Mr|Mrs|Ms|Dr)\.?\s+/i, "")
-    .split(/\s+/)
-    .map((part) => part[0])
-    .join("")
-    .slice(0, 2)
-    .toUpperCase();
-
 export async function generateMetadata(props: PageProps<"/[locale]/about">): Promise<Metadata> {
   const { locale } = await props.params;
   const d = getDictionary(locale);
@@ -178,7 +168,7 @@ export default async function AboutPage(props: PageProps<"/[locale]/about">) {
           />
           <Reveal as="ul" stagger className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {directors.map((person) => (
-              <li key={person.id} className="panel-dark overflow-hidden rounded-2xl">
+              <li key={person.id} className="panel-light overflow-hidden rounded-2xl">
                 <div className="relative aspect-4/5 bg-ice">
                   {person.photo ? (
                     <Image
@@ -189,10 +179,12 @@ export default async function AboutPage(props: PageProps<"/[locale]/about">) {
                       className="object-cover object-[center_20%]"
                     />
                   ) : (
-                    <div role="img" aria-label={person.name[typedLocale]} className="absolute inset-0 grid place-items-center">
-                      <span className="grid h-28 w-28 place-items-center rounded-full bg-navy-700 font-display text-4xl font-bold text-white">
-                        {initials(person.name.en)}
-                      </span>
+                    /* Neutral placeholder until approved portraits arrive (Dec amend). */
+                    <div role="img" aria-label={person.name[typedLocale]} className="absolute inset-0 grid place-items-center bg-[linear-gradient(160deg,#eef7fc,#d9edf7)]">
+                      <svg viewBox="0 0 96 96" aria-hidden="true" className="h-32 w-32 text-[#2b2a68]/45">
+                        <circle cx="48" cy="34" r="17" fill="currentColor" />
+                        <path d="M14 88c0-20 15-32 34-32s34 12 34 32Z" fill="currentColor" />
+                      </svg>
                     </div>
                   )}
                 </div>

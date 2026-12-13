@@ -12,13 +12,15 @@ import { Reveal } from "@/components/motion/Reveal";
 import { TextReveal } from "@/components/motion/TextReveal";
 import { localePath, type Locale } from "@/lib/i18n/config";
 
-/** Client-supplied illustration per focus area, by id. "products" (D) has
- *  none yet: the supplied file was a copy of the ISO/IEC 17025 badge. */
+/** Client-supplied illustration per focus area, by id. "products" (D) uses a
+ *  stand-in in the same style (Dec amend): the supplied file was a copy of
+ *  the ISO/IEC 17025 badge. */
 const areaImages: Record<string, string | undefined> = {
   climate: "/images/excellence/esg-climate.png",
   energy: "/images/excellence/esg-energy.png",
   manufacturing: "/images/excellence/esg-manufacturing.png",
-  people: "/images/excellence/esg-people.png",
+  products: "/images/excellence/esg-products.png",
+  people: "/images/excellence/esg-people-cover.png",
   "supply-chain": "/images/excellence/esg-supply-chain.png",
 };
 
@@ -91,7 +93,7 @@ export default async function SustainabilityPage(props: PageProps<"/[locale]/sus
                 <li key={area.id} className="panel-light flex flex-col overflow-hidden rounded-3xl">
                   <div className="relative aspect-video bg-white">
                     {image ? (
-                      <Image src={image} alt="" fill sizes="(min-width: 1024px) 30vw, (min-width: 640px) 50vw, 100vw" className="object-contain" />
+                      <Image src={image} alt="" fill sizes="(min-width: 1024px) 30vw, (min-width: 640px) 50vw, 100vw" className="object-cover" />
                     ) : (
                       <div aria-hidden="true" className="absolute inset-0 grid place-items-center bg-ice text-glacier-600">
                         <Icon name="leaf" size={32} className="h-14 w-14" />
@@ -131,7 +133,7 @@ export default async function SustainabilityPage(props: PageProps<"/[locale]/sus
               <ButtonLink href={path("/business-excellence")} icon="arrowRight">
                 {s.closing.primary}
               </ButtonLink>
-              <ButtonLink href={path("/innovation")} variant="inverse">
+              <ButtonLink href={path("/research-and-development")} variant="inverse">
                 {s.closing.secondary}
               </ButtonLink>
             </div>

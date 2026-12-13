@@ -62,7 +62,7 @@ const navArrangements: Record<1 | 2, { main: NavItem[]; utility: { key: NavKey; 
     main: [
       { key: "products", href: "/products", hasMegaMenu: true },
       { key: "about", href: "/about" },
-      { key: "innovation", href: "/innovation" },
+      { key: "innovation", href: "/research-and-development" },
       { key: "sustainability", href: "/sustainability" },
       { key: "services", href: "/services" },
       { key: "contact", href: "/contact" },
@@ -83,7 +83,7 @@ const navArrangements: Record<1 | 2, { main: NavItem[]; utility: { key: NavKey; 
         ],
       },
       { key: "about", href: "/about" },
-      { key: "innovation", href: "/innovation" },
+      { key: "innovation", href: "/research-and-development" },
       {
         key: "excellenceSustainability",
         href: "/business-excellence",

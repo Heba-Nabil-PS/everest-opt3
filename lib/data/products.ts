@@ -3,6 +3,7 @@ import type {
   Localized,
   Product,
   ProductCategory,
+  FrameStyle,
 } from "./types";
 
 /* -------------------------------------------------------------------------
@@ -1560,12 +1561,36 @@ const photos: Record<string, string[]> = {
  * white photos follow in the gallery. Set to null to show the white photos
  * first again.
  */
-export const BRANDED_LEAD: string | null = "/images/products/everest-branded-single-door.webp";
+export const BRANDED_LEAD: string | null = null;
+
+/**
+ * PROVISIONAL frame style ("Range") per chiller, read from the variant names
+ * in the client's photo set (F2020, Frameless, FL LED). To be confirmed
+ * against the client's spec list. Freezers and open-type units carry none.
+ */
+const frameStyles: Record<string, FrameStyle> = {
+  "evc-300-visi-cooler": "standard",
+  "evc-400-visi-cooler": "f2020",
+  "evc-500-visi-cooler": "frameless",
+  "evc-650-visi-cooler": "frameless-led",
+  "evc-800-visi-cooler": "standard",
+  "evc-1000-visi-cooler": "f2020",
+  "evc-1200-visi-cooler": "standard",
+  "evc-1500-visi-cooler": "standard",
+  "evc-2000-quad-door-chiller": "standard",
+  "ect-60-counter-top-cooler": "standard",
+  "ect-90-counter-top-cooler": "standard",
+  "ecc-120-can-cooler": "standard",
+  "ect-150-counter-top-cooler": "standard",
+  "ecc-200-can-cooler": "standard",
+  "ect-250-counter-top-cooler": "standard",
+};
 
 export const products: Product[] = models.map((model) => {
   const shots = (photos[model.slug] ?? []).map((name) => `/images/products/${name}.webp`);
   return {
     ...model,
+    frameStyle: model.frameStyle ?? frameStyles[model.slug],
     images: BRANDED_LEAD && model.subcategory === "single-door" ? [BRANDED_LEAD, ...shots] : shots,
   };
 });

@@ -17,7 +17,15 @@ import { cn } from "@/lib/utils";
 export function CustomizeForm({ locale, dictionary: d }: { locale: Locale; dictionary: Dictionary }) {
   const c = d.customize;
   const f = d.forms.fields;
-  const choices = [...c.options.map((option) => option.title), c.otherOption];
+  /* The form lists short chip labels (client amend, Dec): "Asset tracking"
+     without "connectivity", and no "Size and door options". */
+  const choices = [
+    ...c.options.flatMap((option) => {
+      const chip = "chip" in option ? option.chip : option.title;
+      return chip ? [chip as string] : [];
+    }),
+    c.otherOption,
+  ];
   const [picked, setPicked] = useState<string[]>([]);
 
   const toggle = (value: string) =>

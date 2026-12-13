@@ -102,7 +102,7 @@ export default async function ServicesPage(props: PageProps<"/[locale]/services"
             </div>
             <ul className="mt-6 flex flex-wrap justify-center gap-3">
               {s.offer.channels.map((channel) => (
-                <li key={channel.title} className="panel-dark rounded-full px-5 py-2.5 text-sm">
+                <li key={channel.title} className="panel-light rounded-full px-5 py-2.5 text-sm">
                   <span className="font-semibold text-ink-strong">{channel.title}</span>
                   <span className="text-ink-muted"> · {channel.body}</span>
                 </li>
@@ -111,7 +111,7 @@ export default async function ServicesPage(props: PageProps<"/[locale]/services"
             <p className="mt-3 text-center text-sm text-ink-inverse-muted">{s.offer.channelsNote}</p>
           </div>
 
-          <aside aria-labelledby="reach-heading" className="panel-dark rounded-3xl p-7">
+          <aside aria-labelledby="reach-heading" className="panel-light rounded-3xl p-7">
             <Eyebrow>{s.reach.eyebrow}</Eyebrow>
             <h2 id="reach-heading" className="mt-3 font-display text-2xl">
               {s.reach.heading}

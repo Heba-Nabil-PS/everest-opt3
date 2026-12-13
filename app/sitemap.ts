@@ -9,7 +9,7 @@ const staticPaths = [
   "",
   "/products",
   "/industries",
-  "/innovation",
+  "/research-and-development",
   "/business-excellence",
   "/sustainability",
   "/services",

@@ -140,7 +140,7 @@ export default async function BusinessExcellencePage(props: PageProps<"/[locale]
               <ButtonLink href={path("/sustainability")} icon="arrowRight">
                 {e.closing.primary}
               </ButtonLink>
-              <ButtonLink href={path("/innovation")} variant="inverse">
+              <ButtonLink href={path("/research-and-development")} variant="inverse">
                 {e.closing.secondary}
               </ButtonLink>
             </div>

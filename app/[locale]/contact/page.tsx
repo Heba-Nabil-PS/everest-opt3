@@ -166,7 +166,7 @@ export default async function ContactPage(props: PageProps<"/[locale]/contact">)
           <h3 className="mt-12 font-display text-xl text-white">{d.contact.salesGroup}</h3>
           <Reveal as="ul" stagger className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {regional.map((market) => (
-              <li key={market.country} className="panel-dark panel-dark-hover flex h-full flex-col rounded-2xl p-6">
+              <li key={market.country} className="panel-light panel-light-hover flex h-full flex-col rounded-2xl p-6">
                 <h4 className="font-display text-lg font-bold text-ink-strong">{market.name[typedLocale]}</h4>
                 <p className="mt-1 text-sm text-ink-muted">{market.contact!.label[typedLocale]}</p>
                 <div className="mt-4 flex flex-col gap-2 border-t border-hairline pt-4 text-sm">
@@ -190,7 +190,7 @@ export default async function ContactPage(props: PageProps<"/[locale]/contact">)
           <h3 className="mt-12 font-display text-xl text-white">{d.contact.serviceGroup}</h3>
           <Reveal as="ul" stagger className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {d.services.contacts.teams.map((team) => (
-              <li key={team.email} className="panel-dark panel-dark-hover flex h-full flex-col rounded-2xl p-6">
+              <li key={team.email} className="panel-light panel-light-hover flex h-full flex-col rounded-2xl p-6">
                 <p className="text-2xs font-semibold uppercase tracking-[0.14em] text-glacier-600">{team.region}</p>
                 <h4 className="mt-2 font-display text-lg font-bold text-ink-strong">{team.name}</h4>
                 <a href={`mailto:${team.email}`} className="mt-4 inline-flex min-h-6 items-center gap-2 break-all border-t border-hairline pt-4 text-sm text-ink-strong no-underline hover:text-glacier-600">
