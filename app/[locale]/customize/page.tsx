@@ -69,7 +69,9 @@ export default async function CustomizePage(props: PageProps<"/[locale]/customiz
                 <p className="text-sm text-ink-muted">{option.body}</p>
               </li>
             ))}
-            <li>
+            {/* Spans two columns so the ten options plus this card close the grid
+                on a full row at both two and four columns (client amend, Dec). */}
+            <li className="sm:col-span-2">
               <a
                 href="#customize-inquiry"
                 className="panel-accent panel-dark-hover group flex h-full flex-col gap-3 rounded-2xl p-5 text-white no-underline"

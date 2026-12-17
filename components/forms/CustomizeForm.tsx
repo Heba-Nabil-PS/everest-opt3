@@ -17,8 +17,8 @@ import { cn } from "@/lib/utils";
 export function CustomizeForm({ locale, dictionary: d }: { locale: Locale; dictionary: Dictionary }) {
   const c = d.customize;
   const f = d.forms.fields;
-  /* The form lists short chip labels (client amend, Dec): "Asset tracking"
-     without "connectivity", and no "Size and door options". */
+  /* The form lists each option's chip label, or its title when it has none;
+     an option with a null chip is left out of the form. */
   const choices = [
     ...c.options.flatMap((option) => {
       const chip = "chip" in option ? option.chip : option.title;

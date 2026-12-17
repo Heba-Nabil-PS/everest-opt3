@@ -14,7 +14,8 @@ import { TextReveal } from "@/components/motion/TextReveal";
 import { localePath, type Locale } from "@/lib/i18n/config";
 
 /** Client-supplied logo per recognition card (Dec amend); the last card keeps
- *  an icon. ISO 22044 / BEE India has no logo supplied yet. */
+ *  an icon. ISO 22044 / BEE India has no logo supplied yet, so it shows an icon
+ *  at logo size until the client sends one: drop its path in here. */
 const recognitionLogos: (string | undefined)[] = ["/images/excellence/iso-17025-logo.png", undefined, undefined];
 
 /** One glyph per engineering capability, in dictionary order. */
@@ -199,14 +200,15 @@ export default async function InnovationPage(props: PageProps<"/[locale]/researc
           />
           <Reveal as="ul" stagger className="mt-10 grid gap-4 md:grid-cols-3">
             {r.recognition.items.map((item, index) => (
-              <li key={item.title} className="panel-light flex flex-col gap-2 rounded-2xl p-6">
+              <li key={item.title} className="panel-light flex flex-col items-center gap-2 rounded-2xl p-6 text-center">
+                {/* Every card gets the same 96px mark, logo or icon, so the row is balanced. */}
                 {recognitionLogos[index] ? (
                   <span className="relative block h-24 w-24">
                     <Image src={recognitionLogos[index]!} alt={item.title} fill sizes="96px" className="object-contain" />
                   </span>
                 ) : (
-                  <span className="grid h-10 w-10 place-items-center rounded-xl bg-glacier-100 text-glacier-700">
-                    <Icon name={index === 2 ? "star" : "shield"} size={20} />
+                  <span className="grid h-24 w-24 place-items-center rounded-full bg-glacier-100 text-glacier-700">
+                    <Icon name={index === 2 ? "star" : "shield"} size={32} />
                   </span>
                 )}
                 <h3 className="mt-2 font-display text-lg font-bold">{item.title}</h3>
